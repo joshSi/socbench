@@ -21,7 +21,9 @@ from pydantic import BaseModel, ConfigDict, Field, model_validator
 # ---------------------------------------------------------------------------
 
 PersonaName = Literal["soc_analyst", "threat_analyst", "adversary_hunter", "detection_engineer"]
-ProviderName = Literal["openai", "anthropic", "gemini", "open_source"]
+ProviderName = Literal[
+    "openai", "anthropic", "gemini", "open_source", "claude_cli", "agy_cli"
+]
 LabelGroup = Literal["benign", "malicious"]
 
 

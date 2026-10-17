@@ -152,6 +152,45 @@ providers:
     max_retries: 2
     max_concurrency: 8
     budget_multiplier: 1.5
+  # Claude Code CLI backend: drives the agent loop through a local `claude`
+  # binary on a Claude subscription (Pro/Max) instead of metered API tokens.
+  # EXPERIMENTAL / exploration only — Claude Code injects its own harness
+  # scaffolding, so results are NOT comparable to the `anthropic` API rows.
+  # `model` is passed to `--model` (sonnet|opus|<full-id>); the subscription
+  # decides what actually serves. Marginal cost is $0 (no pricing entry).
+  # Keep concurrency low to respect subscription rate limits. Run with
+  # `--providers claude_cli` (CSV form); `--providers all` ignores it unless
+  # enabled here.
+  claude_cli:
+    enabled: false
+    model: sonnet
+    max_output_tokens: 2048
+    timeout_seconds: 180
+    max_retries: 2
+    max_concurrency: 2
+  # agy CLI backend: drives the agent loop through a local `agy` binary (a
+  # multi-model agent CLI) on an agy subscription. EXPERIMENTAL / exploration
+  # only — same non-comparability caveats as claude_cli. `model` is passed to
+  # `--model` (e.g. gemini-3.8-flash-medium, claude-sonnet-4-6); the
+  # subscription enforces per-model quotas. Marginal cost is $0 (no pricing
+  # entry). Run with `--providers agy_cli` (CSV form).
+  # SECURITY: agy is an autonomous agent with no headless tool-disable switch,
+  # so the adapter runs it with `--dangerously-skip-permissions --sandbox` (it
+  # returns empty output otherwise). That auto-approves agy's own tools,
+  # sandbox-confined — fine for local experiments on trusted data, not for
+  # untrusted input. `SOCBENCH_AGY_UNSAFE=0` drops the bypass. Each turn is slow
+  # (tens of seconds) since agy runs its own loop; keep concurrency low.
+  agy_cli:
+    enabled: false
+    model: gemini-3.8-flash-medium
+    max_output_tokens: 2048
+    timeout_seconds: 300
+    max_retries: 2
+    max_concurrency: 2
+    # agy runs its own agent loop per turn (~30-40s each), so scale the
+    # per-rendering budget (turns / tool-calls / wall-clock) up so renders
+    # aren't force-submitted after a single turn by the persona's wall-clock cap.
+    budget_multiplier: 3.0
 
 # Default dataset entries. Each entry is a logical name → source parquet URI(s).
 # `sample` ships with the repo (≤ 10 MB) so smoke runs need no downloads.

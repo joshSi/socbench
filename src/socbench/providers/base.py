@@ -232,7 +232,7 @@ def register_adapter(name: str, factory: _AdapterFactory) -> None:
 
 def list_known_providers() -> list[str]:
     """All provider names recognised by :func:`build_adapter` (lazy + eager)."""
-    return sorted(set(_FACTORIES) | {"openai", "anthropic", "gemini", "open_source", "mock"})
+    return sorted(set(_FACTORIES) | set(_LAZY_LOADERS))
 
 
 def build_adapter(provider: str, model: str) -> Adapter:
@@ -245,36 +245,70 @@ def build_adapter(provider: str, model: str) -> Adapter:
     if provider in _FACTORIES:
         return _FACTORIES[provider](model)
 
-    # Lazy imports keep optional SDKs optional.
-    if provider == "mock":
-        from socbench.providers.mock_adapter import MockAdapter
+    # Lazy imports keep optional SDKs optional: the factory for a provider is
+    # only imported the first time that provider is built.
+    loader = _LAZY_LOADERS.get(provider)
+    if loader is None:
+        raise ValueError(
+            f"unknown provider {provider!r}; known: {list_known_providers()}"
+        )
+    factory = loader()
+    register_adapter(provider, factory)
+    return factory(model)
 
-        register_adapter("mock", MockAdapter)
-        return MockAdapter(model)
-    if provider == "openai":
-        from socbench.providers.openai_adapter import OpenAIAdapter
 
-        register_adapter("openai", OpenAIAdapter)
-        return OpenAIAdapter(model)
-    if provider == "anthropic":
-        from socbench.providers.anthropic_adapter import AnthropicAdapter
+def _load_mock() -> _AdapterFactory:
+    from socbench.providers.mock_adapter import MockAdapter
 
-        register_adapter("anthropic", AnthropicAdapter)
-        return AnthropicAdapter(model)
-    if provider == "gemini":
-        from socbench.providers.gemini_adapter import GeminiAdapter
+    return MockAdapter
 
-        register_adapter("gemini", GeminiAdapter)
-        return GeminiAdapter(model)
-    if provider == "open_source":
-        from socbench.providers.open_source_adapter import OpenSourceAdapter
 
-        register_adapter("open_source", OpenSourceAdapter)
-        return OpenSourceAdapter(model)
+def _load_openai() -> _AdapterFactory:
+    from socbench.providers.openai_adapter import OpenAIAdapter
 
-    raise ValueError(
-        f"unknown provider {provider!r}; known: {list_known_providers()}"
-    )
+    return OpenAIAdapter
+
+
+def _load_anthropic() -> _AdapterFactory:
+    from socbench.providers.anthropic_adapter import AnthropicAdapter
+
+    return AnthropicAdapter
+
+
+def _load_gemini() -> _AdapterFactory:
+    from socbench.providers.gemini_adapter import GeminiAdapter
+
+    return GeminiAdapter
+
+
+def _load_open_source() -> _AdapterFactory:
+    from socbench.providers.open_source_adapter import OpenSourceAdapter
+
+    return OpenSourceAdapter
+
+
+def _load_claude_cli() -> _AdapterFactory:
+    from socbench.providers.claude_cli_adapter import ClaudeCLIAdapter
+
+    return ClaudeCLIAdapter
+
+
+def _load_agy_cli() -> _AdapterFactory:
+    from socbench.providers.agy_cli_adapter import AgyCLIAdapter
+
+    return AgyCLIAdapter
+
+
+# provider name → thunk returning its adapter factory (imported on first use).
+_LAZY_LOADERS: dict[str, Callable[[], _AdapterFactory]] = {
+    "mock": _load_mock,
+    "openai": _load_openai,
+    "anthropic": _load_anthropic,
+    "gemini": _load_gemini,
+    "open_source": _load_open_source,
+    "claude_cli": _load_claude_cli,
+    "agy_cli": _load_agy_cli,
+}
 
 
 __all__ = [
