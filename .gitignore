@@ -28,8 +28,30 @@ htmlcov/
 .local/
 
 indexes/
-runs/
+runs/*
+!runs/*.json
 ablations/
+
+# PRISM / Carbanak large binary assets & archives (downloaded/extracted locally)
+prism_assets/*.pkl.xz
+prism_assets/graphs/*.pickle
+prism_assets/graphs/*.tar.gz
+prism_assets/zip_extract/
+
+# Experiment variant configs (use benchmark_config.yaml as the canonical config)
+config/benchmark_config.*.yaml
+
+# LaTeX drafts, archives, and API keys
+*.tex
+*.aux
+*.bbl
+*.blg
+*.synctex.gz
+*.zip
+*.tar.gz
+.*_key
+.env
+.env.*
 
 # Sample dataset. The committed slice is `cic2018-mini.parquet`; other parquet
 # files dropped into data/sample/ (e.g. synthetic outputs from tests) are

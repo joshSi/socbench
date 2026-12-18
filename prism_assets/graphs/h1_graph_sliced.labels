@@ -1,0 +1,34 @@
+attack, process_name, process_id, process_uuid, label
+h1_graph_sliced,  c:\program files (x86)\microsoft\edge\application\msedge.exe, -1, 7DMF69PK-0c587426-000013e4-00000000-1da9b1162d11894, attack
+h1_graph_sliced,  c:\program files (x86)\microsoft\edge\application\msedge.exe, -1, 7DMF69PK-0c587426-00002890-00000000-1da9b1163f0c72b, attack
+h1_graph_sliced,  c:\windows\explorer.exe, -1, 7DMF69PK-0c587426-00001c14-00000000-1da9b1156ca8e63, attack
+h1_graph_sliced,  c:\windows\system32\lsass.exe, -1, 7DMF69PK-0c587426-000003a8-00000000-1da9b11439656df, attack
+h1_graph_sliced,  c:\windows\system32\smartscreen.exe, -1, 7DMF69PK-0c587426-00001a18-00000000-1da9b2552bc3f69, attack
+h1_graph_sliced,  c:\windows\system32\smartscreen.exe, -1, 7DMF69PK-0c587426-00002ed0-00000000-1da9b2625b808cd, attack
+h1_graph_sliced,  c:\windows\system32\smartscreen.exe, -1, 7DMF69PK-0c587426-000027c4-00000000-1da9b281238f585, attack
+h1_graph_sliced,  c:\windows\system32\dsregcmd.exe, -1, 7DMF69PK-0c587426-00001d78-00000000-1da9b2897a93b62, attack
+h1_graph_sliced,  c:\windows\system32\smartscreen.exe, -1, 7DMF69PK-0c587426-000002bc-00000000-1da9b304539a9e8, attack
+h1_graph_sliced,  c:\windows\system32\dsregcmd.exe, -1, 7DMF69PK-0c587426-0000124c-00000000-1da9b30f96d4c03, attack
+h1_graph_sliced,  c:\windows\system32\smartscreen.exe, -1, 7DMF69PK-0c587426-000031f4-00000000-1da9b3563caabf8, attack
+h1_graph_sliced,  c:\program files\google\chrome\application\chrome.exe, -1, 7DMF69PK-0c587426-000037e4-00000000-1da9b368424ddbd, attack
+h1_graph_sliced,  c:\program files\google\chrome\application\chrome.exe, -1, 7DMF69PK-0c587426-00001210-00000000-1da9b3686242869, attack
+h1_graph_sliced,  c:\program files\google\chrome\application\chrome.exe, -1, 7DMF69PK-0c587426-0000336c-00000000-1da9b36870945d6, attack
+h1_graph_sliced,  c:\program files\google\chrome\application\chrome.exe, -1, 7DMF69PK-0c587426-00001cd0-00000000-1da9b368433b19e, attack
+h1_graph_sliced,  c:\program files\google\chrome\application\chrome.exe, -1, 7DMF69PK-0c587426-000006dc-00000000-1da9b368627cef9, attack
+h1_graph_sliced,  c:\program files\google\chrome\application\chrome.exe, -1, 7DMF69PK-0c587426-000037c0-00000000-1da9b36879fdef9, attack
+h1_graph_sliced,  c:\windows\system32\smartscreen.exe, -1, 7DMF69PK-0c587426-00002ae8-00000000-1da9b368418dec0, attack
+h1_graph_sliced,  c:\program files\google\chrome\application\chrome.exe, -1, 7DMF69PK-0c587426-00003b84-00000000-1da9b368d18c7c0, attack
+h1_graph_sliced,  c:\program files\google\chrome\application\chrome.exe, -1, 7DMF69PK-0c587426-00003b14-00000000-1da9b368c61ae53, attack
+h1_graph_sliced,  c:\windows\system32\dsregcmd.exe, -1, 7DMF69PK-0c587426-00001874-00000000-1da9b395b372619, attack
+h1_graph_sliced,  c:\windows\system32\dsregcmd.exe, -1, 7DMF69PK-0c587426-000035b4-00000000-1da9b41bcfd33f8, attack
+h1_graph_sliced,  c:\program files (x86)\google\googleupdater\126.0.6441.0\updater.exe, -1, 7DMF69PK-0c587426-00000cc0-00000000-1da9b42e9043e6c, attack
+h1_graph_sliced,  c:\program files (x86)\google\googleupdater\126.0.6441.0\updater.exe, -1, 7DMF69PK-0c587426-0000137c-00000000-1da9b42e90db13e, attack
+h1_graph_sliced,  c:\windows\system32\smartscreen.exe, -1, 7DMF69PK-0c587426-000012f0-00000000-1da9b49cea25050, attack
+h1_graph_sliced,  c:\windows\system32\smartscreen.exe, -1, 7DMF69PK-0c587426-0000420c-00000000-1da9bd08b39e282, attack
+h1_graph_sliced,  c:\windows\system32\smartscreen.exe, -1, 7DMF69PK-0c587426-0000426c-00000000-1da9bed3fe36924, attack
+h1_graph_sliced,  c:\windows\system32\windowspowershell\v1.0\powershell.exe, -1, 7DMF69PK-0c587426-0000068c-00000000-1da9bede242fd98, attack
+h1_graph_sliced,  c:\windows\microsoft.net\framework64\v4.0.30319\csc.exe, -1, 7DMF69PK-0c587426-00001864-00000000-1da9bede28391e7, attack
+h1_graph_sliced,  c:\program files\git\swankysnail\bin\git-receive-pack.exe, -1, 7DMF69PK-0c587426-00001284-00000000-1da9c0d5987e110, attack
+h1_graph_sliced,  c:\windows\system32\cmd.exe, -1, 7DMF69PK-0c587426-000020c0-00000000-1da9cbd2fbc23a8, attack
+h1_graph_sliced,  c:\users\efficientgoldfinch\appdata\roaming\transbaseodbcdriver\pscp.exe, -1, 7DMF69PK-0c587426-00000e2c-00000000-1da9cbe5ec2ac89, attack
+h1_graph_sliced,  c:\users\efficientgoldfinch\appdata\roaming\transbaseodbcdriver\pscp.exe, -1, 7DMF69PK-0c587426-00000574-00000000-1da9cbe90278a4d, attack
