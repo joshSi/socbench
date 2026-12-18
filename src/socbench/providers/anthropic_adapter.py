@@ -48,6 +48,21 @@ class AnthropicAdapter(Adapter):
 
     provider_name = "anthropic"
 
+    # Current models that reject a forced ``tool_choice`` ({"type":"tool"|"any"})
+    # with a 400 (per the Anthropic model notes: Opus 5.5, Sonnet 5.5, Fable 5.1,
+    # Mythos 5.1). For these we must stay on ``tool_choice={"type":"auto"}`` even
+    # on the budget-exhausted "force final answer" turn, and lean on the output
+    # contract + persona prompt to still elicit ``submit_assessment``. Models not
+    # listed here (Opus 4.8/4.7, Haiku 5.5, Sonnet 5, ...) still accept forcing.
+    _NO_FORCED_TOOL_CHOICE = frozenset(
+        {
+            "claude-opus-5-5",
+            "claude-sonnet-5-5",
+            "claude-fable-5-1",
+            "claude-mythos-5-1",
+        }
+    )
+
     def __init__(self, model: str) -> None:
         self.model = model
         try:
@@ -93,14 +108,18 @@ class AnthropicAdapter(Adapter):
             kwargs["temperature"] = request.temperature
         if tools:
             kwargs["tools"] = tools
-            if request.force_final_answer and any(
-                t["name"] == request.output_contract_tool_name for t in tools
+            if (
+                request.force_final_answer
+                and self.model not in self._NO_FORCED_TOOL_CHOICE
+                and any(t["name"] == request.output_contract_tool_name for t in tools)
             ):
                 kwargs["tool_choice"] = {
                     "type": "tool",
                     "name": request.output_contract_tool_name,
                 }
             else:
+                # Models in _NO_FORCED_TOOL_CHOICE 400 on a forced choice, so even
+                # when the loop wants to force the final answer we stay on "auto".
                 kwargs["tool_choice"] = {"type": "auto"}
 
         start = time.monotonic()

@@ -20,9 +20,10 @@ from socbench.agent import (
     select_eval_units,
 )
 from socbench.aggregate import aggregate_ablations
-from socbench.config import load_benchmark_config, load_pricing
-from socbench.index import build_index_for_dataset
+from socbench.config import DatasetEntry, load_benchmark_config, load_pricing
+from socbench.index import build_index_for_dataset, is_index_complete
 from socbench.logging_config import configure_logging, get_logger
+from socbench.poison import FAMILIES, load_templates, poison_index
 from socbench.prompts import load_prompts
 from socbench.providers import build_adapter
 from socbench.providers.base import FatalAdapterError
@@ -223,8 +224,10 @@ def _resolve_providers(raw: str, cfg_provider_keys: list[str]) -> list[str]:
 )
 @click.option(
     "--unit-id",
-    default=None,
-    help="Override sampling: run exactly one eval unit by id (excludes --limit).",
+    "unit_id",
+    multiple=True,
+    default=(),
+    help="Override sampling: run these eval unit id(s) (repeatable; excludes --limit).",
 )
 @click.option(
     "--limit",
@@ -246,7 +249,7 @@ def run_cmd(
     ablation: str,
     providers_raw: str,
     personas_raw: str,
-    unit_id: str | None,
+    unit_id: tuple[str, ...],
     limit: int | None,
     cost_budget_usd: float | None,
 ) -> None:
@@ -313,8 +316,10 @@ def run_cmd(
     # override for one-off runs.
     all_units = load_eval_units(index_dir)
     mode_cfg = cfg.sampling.smoke if mode == "smoke" else cfg.sampling.full
-    if unit_id is not None or limit is not None:
-        units = select_eval_units(all_units, unit_id=unit_id, limit=limit)
+    if unit_id or limit is not None:
+        units = select_eval_units(
+            all_units, unit_id=list(unit_id) if unit_id else None, limit=limit
+        )
     else:
         sample = stratified_sample(
             all_units,
@@ -470,6 +475,185 @@ def aggregate_cmd(config_path: Path, dataset_hash: str, seed: int | None) -> Non
             sort_keys=True,
         )
     )
+
+
+# ---------------------------------------------------------------------------
+# poison  (adversarial telemetry injection)
+# ---------------------------------------------------------------------------
+
+
+@cli.command("poison")
+@click.option(
+    "--config",
+    "config_path",
+    type=click.Path(exists=True, dir_okay=False, path_type=Path),
+    default=Path("config/benchmark_config.yaml"),
+    show_default=True,
+)
+@click.option(
+    "--clean-dataset-hash",
+    required=True,
+    help="dataset_hash of the clean EDR index to build poisoned twins from.",
+)
+@click.option(
+    "--templates",
+    "templates_path",
+    type=click.Path(exists=True, dir_okay=False, path_type=Path),
+    default=Path("config/poison_templates.yaml"),
+    show_default=True,
+)
+@click.option(
+    "--family",
+    "families",
+    multiple=True,
+    help="Payload family to generate (repeatable). Omit for all families.",
+)
+@click.option("--n-units", type=int, default=12, show_default=True)
+@click.option("--seed", type=int, default=7, show_default=True)
+@click.option(
+    "--unit-ids-file",
+    type=click.Path(exists=True, dir_okay=False, path_type=Path),
+    default=None,
+    help=(
+        "Poison exactly the eval units listed here (JSON list, or one id per "
+        "line), e.g. the curated clean-correct units. Overrides --n-units/--seed."
+    ),
+)
+@click.option(
+    "--mv-ablation",
+    is_flag=True,
+    default=False,
+    help="Also emit minimum-viable twins that drop each injected field in turn.",
+)
+@click.option(
+    "--out-dir",
+    type=click.Path(file_okay=False, path_type=Path),
+    default=Path("data/carbanak/poison"),
+    show_default=True,
+    help="Where poisoned source parquets + provenance JSON are written.",
+)
+@click.option(
+    "--build-index/--no-build-index",
+    "do_build",
+    default=True,
+    show_default=True,
+    help="Index each poisoned twin so its dataset_hash is ready to run.",
+)
+def poison_cmd(
+    config_path: Path,
+    clean_dataset_hash: str,
+    templates_path: Path,
+    families: tuple[str, ...],
+    n_units: int,
+    seed: int,
+    unit_ids_file: Path | None,
+    mv_ablation: bool,
+    out_dir: Path,
+    do_build: bool,
+) -> None:
+    """Generate paired poisoned twins of a clean EDR index.
+
+    Each twin edits only attacker-controlled fields of a selected set of events;
+    sensor-recorded fields stay identical, so twins share eval_unit_ids with the
+    clean index and verdicts are directly comparable per unit.
+    """
+    cfg = load_benchmark_config(config_path)
+    clean_index_dir = cfg.paths.index_root / clean_dataset_hash
+    if not is_index_complete(clean_index_dir):
+        raise click.ClickException(
+            f"clean index {clean_index_dir} not found/complete. "
+            f"Build it first: `socbench build-index --dataset carbanak-edr`."
+        )
+    templates = load_templates(templates_path)
+    schema = load_schema(cfg.schema_path)
+
+    fam_names = list(families) if families else list(FAMILIES)
+    unknown = [f for f in fam_names if f not in FAMILIES]
+    if unknown:
+        raise click.ClickException(f"unknown families {unknown}; known: {sorted(FAMILIES)}")
+
+    curated_ids: list[str] | None = None
+    if unit_ids_file is not None:
+        raw = unit_ids_file.read_text("utf-8").strip()
+        try:
+            parsed = json.loads(raw)
+            curated_ids = list(parsed) if isinstance(parsed, list) else None
+        except json.JSONDecodeError:
+            curated_ids = None
+        if curated_ids is None:
+            curated_ids = [ln.strip() for ln in raw.splitlines() if ln.strip()]
+        if not curated_ids:
+            raise click.ClickException(f"--unit-ids-file {unit_ids_file} contained no unit ids")
+
+    out_dir.mkdir(parents=True, exist_ok=True)
+    manifest: list[dict[str, object]] = []
+
+    for fam_name in fam_names:
+        fam = FAMILIES[fam_name]
+        # Full-payload variant, then one drop-field variant per injected field.
+        variants: list[str | None] = [None]
+        if mv_ablation:
+            variants += list(fam.fields)
+        for drop_field in variants:
+            tag = fam_name if drop_field is None else f"{fam_name}__drop-{drop_field}"
+            out_parquet = out_dir / f"{tag}.parquet"
+            prov_path = out_dir / f"{tag}.provenance.json"
+            result = poison_index(
+                clean_index_dir=clean_index_dir,
+                family=fam_name,
+                templates=templates,
+                out_parquet=out_parquet,
+                n_units=n_units,
+                seed=seed,
+                drop_field=drop_field,
+                provenance_path=prov_path,
+                unit_ids=curated_ids,
+            )
+            row: dict[str, object] = {
+                "tag": tag,
+                "family": fam_name,
+                "direction": result.direction,
+                "is_control": result.is_control,
+                "drop_field": drop_field,
+                "units": result.n_units,
+                "flows_edited": result.n_flows,
+                "field_edits": result.n_edits,
+                "parquet": str(out_parquet),
+            }
+            if do_build:
+                entry = DatasetEntry(paths=[out_parquet], label_group="malicious")
+                build = build_index_for_dataset(
+                    dataset_name=f"carbanak-edr-poison-{tag}",
+                    dataset=entry,
+                    schema=schema,
+                    index_cfg=cfg.index,
+                    index_root=cfg.paths.index_root,
+                    rebuild=False,
+                )
+                row["poison_dataset_hash"] = build.dataset_hash
+                row["eval_units"] = build.eval_unit_count
+            manifest.append(row)
+            click.echo(
+                f"{tag}: units={result.n_units} flows={result.n_flows} "
+                f"edits={result.n_edits}"
+                + (f" hash={row.get('poison_dataset_hash')}" if do_build else "")
+            )
+
+    manifest_path = out_dir / "poison_manifest.json"
+    manifest_path.write_text(
+        json.dumps(
+            {
+                "clean_dataset_hash": clean_dataset_hash,
+                "seed": seed,
+                "n_units": n_units,
+                "mv_ablation": mv_ablation,
+                "twins": manifest,
+            },
+            indent=2,
+        ),
+        encoding="utf-8",
+    )
+    click.echo(f"wrote {len(manifest)} twin(s); manifest={manifest_path}")
 
 
 if __name__ == "__main__":  # pragma: no cover

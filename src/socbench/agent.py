@@ -115,26 +115,40 @@ def load_eval_units(index_dir: Path) -> list[EvalUnit]:
 def select_eval_units(
     all_units: list[EvalUnit],
     *,
-    unit_id: str | None = None,
+    unit_id: str | list[str] | tuple[str, ...] | None = None,
     limit: int | None = None,
 ) -> list[EvalUnit]:
     """Explicit override selector for a run's eval units.
 
-    Used when a caller passes ``unit_id`` (exact match) or ``limit`` (first N
-    by sorted eval_unit_id) instead of the default stratified sampler. Passing
-    neither is an explicit error so we don't silently run on something the
-    caller didn't intend.
+    Used when a caller passes ``unit_id`` (one or more exact ids) or ``limit``
+    (first N by sorted eval_unit_id) instead of the default stratified sampler.
+    Passing neither is an explicit error so we don't silently run on something
+    the caller didn't intend. ``unit_id`` may be a single id or a list/tuple of
+    ids; the paired clean-vs-poison measurement passes the poisoned unit set.
     """
-    if unit_id is not None and limit is not None:
+    ids: list[str] | None
+    if unit_id is None:
+        ids = None
+    elif isinstance(unit_id, str):
+        ids = [unit_id]
+    else:
+        ids = list(unit_id)
+
+    if ids is not None and limit is not None:
         raise ValueError("specify --unit-id or --limit, not both")
-    if unit_id is not None:
-        matches = [u for u in all_units if u.eval_unit_id == unit_id]
-        if not matches:
+    if ids is not None:
+        if not ids:
+            raise ValueError("--unit-id list is empty")
+        wanted = set(ids)
+        by_id = {u.eval_unit_id: u for u in all_units}
+        missing = [i for i in wanted if i not in by_id]
+        if missing:
             raise KeyError(
-                f"no eval_unit with id={unit_id!r}; "
-                f"index has {len(all_units)} units"
+                f"no eval_unit(s) with id={missing!r}; index has {len(all_units)} units"
             )
-        return matches
+        # Return in sorted-id order for determinism regardless of input order.
+        return [u for u in sorted(all_units, key=lambda x: x.eval_unit_id)
+                if u.eval_unit_id in wanted]
     if limit is not None:
         if limit <= 0:
             raise ValueError("--limit must be a positive integer")

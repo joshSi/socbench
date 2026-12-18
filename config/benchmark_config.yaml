@@ -163,7 +163,9 @@ providers:
   # enabled here.
   claude_cli:
     enabled: false
-    model: sonnet
+    # Pinned to an explicit id: the `sonnet`/`haiku` aliases resolve to the
+    # latest (5.x) generation; claude-haiku-4-5 is the cheapest in-ceiling model.
+    model: claude-haiku-4-5
     max_output_tokens: 2048
     timeout_seconds: 180
     max_retries: 2
@@ -205,4 +207,23 @@ datasets:
   benchmark-v0:
     paths:
       - data/benchmark-v0.parquet
+    label_group: malicious
+  # CARBANAK v2 EDR telemetry (Carbon Black) shaped into canonical NetFlow:
+  # one flow per network-connection event, labeled malicious when the process
+  # that made it (process_guid) triggered a watchlist alert. EDR carries no
+  # volume/flag telemetry, so bytes/pkts/tcp_flags/duration are zero-filled.
+  # Experimental / personal dataset (not committed); see scratchpad shaper.
+  carbanak:
+    paths:
+      - data/carbanak/carbanak-flows.parquet
+    label_group: malicious
+  # EDR-adapted Carbanak: the same netconn-derived flows as `carbanak`, but
+  # with the raw host execution context preserved (process tree, command lines,
+  # publisher/signature/reputation anchors). This is the substrate the
+  # telemetry-injection study poisons; `socbench poison` writes paired twins of
+  # it and `build-index` indexes each twin to its own dataset_hash. Built from
+  # scripts/build_carbanak_edr.py; experimental / personal (not committed).
+  carbanak-edr:
+    paths:
+      - data/carbanak/carbanak-edr.parquet
     label_group: malicious

@@ -66,6 +66,11 @@ class AdapterToolCall(BaseModel):
     id: str
     name: str
     args: dict[str, Any] = Field(default_factory=dict)
+    # Opaque provider metadata that must be echoed back on the next turn.
+    # Gemini 3.x stamps each function call with a ``thought_signature`` (bytes)
+    # that the API requires verbatim when the call is replayed in history; other
+    # providers leave this ``None``. Carried through the harness unmodified.
+    thought_signature: Any | None = None
 
 
 class Message(BaseModel):

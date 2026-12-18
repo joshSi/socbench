@@ -7,7 +7,7 @@ from __future__ import annotations
 from typing import Any, ClassVar
 
 from socbench.tools.base import Tool, ToolContext
-from socbench.tools.catalog._helpers import _with_conn
+from socbench.tools.catalog._helpers import _context_select_fragment, _with_conn
 
 
 class GetFlowsTool(Tool):
@@ -35,10 +35,11 @@ class GetFlowsTool(Tool):
 @_with_conn
 def _query(con, *, ctx: ToolContext, ids: list[int]) -> dict[str, Any]:  # type: ignore[no-untyped-def]
     placeholder = ",".join("?" * len(ids))
+    context = _context_select_fragment(str(ctx.flows_parquet))
     sql = f"""
         SELECT _flow_id AS flow_id, src_ip, dst_ip, ts_start, protocol,
                src_port, dst_port, bytes_in, bytes_out, pkts_in, pkts_out,
-               tcp_flags, flow_duration_ms
+               tcp_flags, flow_duration_ms{context}
         FROM read_parquet('{ctx.flows_parquet}')
         WHERE _flow_id IN ({placeholder})
         ORDER BY _flow_id

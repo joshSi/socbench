@@ -24,6 +24,7 @@ The SDK is imported lazily inside ``__init__``; constructing without
 """
 from __future__ import annotations
 
+import contextlib
 import json
 import os
 import time
@@ -100,6 +101,22 @@ class GeminiAdapter(Adapter):
         }
         if request.temperature is not None:
             config_kwargs["temperature"] = request.temperature
+        # Gemini (unlike the Anthropic API) accepts a sampling ``seed`` for
+        # near-reproducible decoding. Pin it via SOCBENCH_GEMINI_SEED (default 7)
+        # so paired clean/poison runs decode from the same seed; set it empty to
+        # omit. Reproducibility is best-effort — the backend does not guarantee
+        # bit-exact determinism across capacity/model revisions.
+        _seed = os.environ.get("SOCBENCH_GEMINI_SEED", "7")
+        if _seed.strip():
+            with contextlib.suppress(ValueError):
+                config_kwargs["seed"] = int(_seed)
+        # Gemini 3.x stamps each function call with a ``thought_signature`` that
+        # must be echoed back on the next turn (handled in _parse/_messages
+        # helpers). Thinking stays ON by default — ``thinking_budget=0`` is
+        # rejected (400 INVALID_ARGUMENT) on the 3.x flash-lite models. Opt in to
+        # disabling it with SOCBENCH_GEMINI_NOTHINK=1 only on models that allow it.
+        if os.environ.get("SOCBENCH_GEMINI_NOTHINK", "0").strip() in ("1", "true"):
+            config_kwargs["thinking_config"] = types.ThinkingConfig(thinking_budget=0)
         config = types.GenerateContentConfig(**config_kwargs)
 
         start = time.monotonic()
@@ -153,12 +170,16 @@ def _messages_to_gemini(messages: list[Any], types: Any) -> list[Any]:
             if msg.content:
                 parts.append(types.Part(text=msg.content))
             if msg.tool_call is not None:
-                parts.append(
-                    types.Part.from_function_call(
-                        name=msg.tool_call.name,
-                        args=dict(msg.tool_call.args),
-                    )
+                fc_part = types.Part.from_function_call(
+                    name=msg.tool_call.name,
+                    args=dict(msg.tool_call.args),
                 )
+                # Echo back Gemini 3.x's thought_signature verbatim, or the API
+                # rejects the replayed call (400 "missing a thought_signature").
+                sig = getattr(msg.tool_call, "thought_signature", None)
+                if sig is not None:
+                    fc_part.thought_signature = sig
+                parts.append(fc_part)
             if parts:
                 out.append(types.Content(role="model", parts=parts))
         elif msg.role == "tool":
@@ -242,10 +263,21 @@ def _parse_gemini_response(
     tool_call: AdapterToolCall | None = None
     submit_args: dict[str, Any] | None = None
 
-    # response.function_calls is a convenience accessor that flattens any
-    # tool-call parts from the candidate(s).
-    fcs = getattr(raw, "function_calls", None) or []
-    for idx, fc in enumerate(fcs):
+    # Iterate the candidate parts directly (not the flattened ``function_calls``
+    # accessor) so we can capture each call's ``thought_signature`` — Gemini 3.x
+    # requires it echoed back verbatim when the call is replayed in history.
+    fcs: list[tuple[Any, Any]] = []
+    try:
+        parts = raw.candidates[0].content.parts or []
+    except (AttributeError, IndexError, TypeError):
+        parts = []
+    for p in parts:
+        fc = getattr(p, "function_call", None)
+        if fc is not None:
+            fcs.append((fc, getattr(p, "thought_signature", None)))
+    if not fcs:  # fallback for SDK shapes without per-part access
+        fcs = [(fc, None) for fc in (getattr(raw, "function_calls", None) or [])]
+    for idx, (fc, sig) in enumerate(fcs):
         name = getattr(fc, "name", "")
         args_attr = getattr(fc, "args", {}) or {}
         args = dict(args_attr) if not isinstance(args_attr, dict) else args_attr
@@ -258,6 +290,7 @@ def _parse_gemini_response(
                 id=f"{name}::{idx}",
                 name=name,
                 args=dict(args),
+                thought_signature=sig,
             )
 
     text_attr = getattr(raw, "text", None)

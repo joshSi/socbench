@@ -79,6 +79,48 @@ _PAYLOAD_COLUMNS = [
     "_attack_label",
 ]
 
+# EDR host-execution-context columns. These are NOT part of canonical NetFlow;
+# they are carried through verbatim (as text) when a source parquet supplies
+# them, so an EDR-adapted dataset (e.g. carbanak-edr) can surface the process
+# tree the agent reads. NetFlow-only datasets have none of these, so their
+# payload hash — and thus dataset_hash — is unchanged by this allowlist.
+#
+# The attacker-controlled vs sensor-recorded split over these columns lives in
+# ``socbench.poison``; the index layer treats them all as opaque passthrough.
+# None are label-derived, so none can leak ground truth (see tools.base).
+EDR_PASSTHROUGH_COLUMNS: tuple[str, ...] = (
+    "process_name",
+    "process_path",
+    "process_cmdline",
+    "process_publisher_name",
+    "process_file_description",
+    "process_signed",
+    "process_signature_state",
+    "process_reputation",
+    "process_hash_sha256",
+    "process_guid",
+    "process_pid",
+    "process_username",
+    "parent_path",
+    "parent_cmdline",
+    "parent_guid",
+    "parent_pid",
+    "service_name",
+    "task_name",
+    "domain_name",
+)
+
+
+def _payload_columns_for(flows: pl.DataFrame) -> list[str]:
+    """Canonical payload columns plus whatever EDR passthrough columns exist.
+
+    Keeping the EDR columns inside the hashed payload means a poisoned twin
+    (which edits only passthrough text) gets a distinct ``dataset_hash`` from
+    its clean parent, so the two index directories never collide.
+    """
+    present = [c for c in EDR_PASSTHROUGH_COLUMNS if c in flows.columns]
+    return _PAYLOAD_COLUMNS + present
+
 _FLOW_ID_SORT_KEYS = [
     "ts_start",
     "src_ip",
@@ -145,7 +187,8 @@ def _resolve_label_columns(
     return attack_col, label_col
 
 
-def normalize_parquet(  # noqa: PLR0912, PLR0915: single linear pipeline; splitting hides the shape
+# Single linear pipeline; splitting it across helpers would hide the shape.
+def normalize_parquet(  # noqa: PLR0912, PLR0915
     sources: list[Path],
     *,
     schema: CanonicalSchema,
@@ -218,6 +261,15 @@ def normalize_parquet(  # noqa: PLR0912, PLR0915: single linear pipeline; splitt
             select_parts.append(f'CAST("{label_col}" AS BIGINT) AS _numeric_label')
         else:
             select_parts.append("CAST(NULL AS BIGINT) AS _numeric_label")
+
+        # EDR host-context passthrough: carry each supplied column through as
+        # text under its canonical name. Absent columns are simply skipped, so
+        # NetFlow-only datasets are unaffected.
+        present_lower = {c.lower(): c for c in present}
+        for col in EDR_PASSTHROUGH_COLUMNS:
+            src = present_lower.get(col.lower())
+            if src is not None:
+                select_parts.append(f'CAST("{src}" AS VARCHAR) AS {col}')
 
         quoted = ", ".join(f"'{s}'" for s in source_strs)
         query = f"SELECT {', '.join(select_parts)} FROM read_parquet([{quoted}])"
@@ -638,13 +690,14 @@ def compute_payload_hash(flows: pl.DataFrame) -> str:
     ⚡ Bolt Optimization: Uses native polars write_ndjson with a buffered hasher
     instead of Python row iteration to achieve native C speed hashing.
     """
+    payload_columns = _payload_columns_for(flows)
     missing = [c for c in _PAYLOAD_COLUMNS if c not in flows.columns]
     if missing:
         raise ValueError(f"compute_payload_hash: missing columns {missing}")
 
     # Sort columns alphabetically to ensure deterministic JSON key order.
     # The output from write_ndjson is chunked natively by Polars directly into the hasher.
-    sorted_cols = sorted(_PAYLOAD_COLUMNS)
+    sorted_cols = sorted(payload_columns)
     sorted_df = flows.sort("_flow_id").select(sorted_cols)
 
     hf = _HasherFile()
@@ -842,6 +895,7 @@ __all__ = [
     "DEFAULT_FANOUT_K",
     "DEFAULT_MAX_FLOWS_PER_UNIT",
     "DEFAULT_WINDOW_MINUTES",
+    "EDR_PASSTHROUGH_COLUMNS",
     "BuildResult",
     "EvalUnitAssignmentReport",
     "IndexManifest",

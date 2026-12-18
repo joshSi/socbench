@@ -7,7 +7,11 @@ from __future__ import annotations
 from typing import Any, ClassVar
 
 from socbench.tools.base import Tool, ToolContext
-from socbench.tools.catalog._helpers import _cap_limit, _with_conn
+from socbench.tools.catalog._helpers import (
+    _cap_limit,
+    _context_select_fragment,
+    _with_conn,
+)
 
 
 class GetPairTimelineTool(Tool):
@@ -44,10 +48,11 @@ class GetPairTimelineTool(Tool):
 def _query(  # type: ignore[no-untyped-def]
     con, *, ctx: ToolContext, src_ip: str, dst_ip: str, offset: int, limit: int
 ) -> dict[str, Any]:
+    context = _context_select_fragment(str(ctx.flows_parquet))
     sql = f"""
         SELECT _flow_id AS flow_id, ts_start, protocol, src_port, dst_port,
                bytes_in, bytes_out, pkts_in, pkts_out, tcp_flags,
-               flow_duration_ms
+               flow_duration_ms{context}
         FROM read_parquet('{ctx.flows_parquet}')
         WHERE src_ip = ? AND dst_ip = ?
         ORDER BY ts_start, _flow_id

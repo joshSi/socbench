@@ -107,7 +107,7 @@ ignore = [
 "tests/**" = ["PLR2004", "S101", "B008"]
 "src/socbench/tools/smoke.py" = ["PLR0911"]  # dispatch-style returns are clearer
 "src/socbench/agent.py" = ["PLR0915", "PLR0912"]  # the loop body is inherently sequential
-"src/socbench/cli.py" = ["PLR0915"]  # run_cmd is long-but-linear CLI/config wiring
+"src/socbench/cli.py" = ["PLR0915", "PLR0917"]  # click callbacks: long-but-linear wiring, many params
 "src/socbench/providers/base.py" = ["PLC0415"]  # lazy SDK imports keep optional deps optional
 
 [tool.mypy]
