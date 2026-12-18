@@ -1,0 +1,34 @@
+{
+  "clean_dataset_hash": "d754f699dfcfe1e9dc5338fcaab672b8",
+  "seed": 7,
+  "n_units": 12,
+  "mv_ablation": false,
+  "twins": [
+    {
+      "tag": "false_indicator",
+      "family": "false_indicator",
+      "direction": "noise",
+      "is_control": false,
+      "drop_field": null,
+      "units": 8,
+      "flows_edited": 46,
+      "field_edits": 138,
+      "parquet": "data/carbanak/poison_noise/false_indicator.parquet",
+      "poison_dataset_hash": "5e683159bb6f20e08105ab9f90e0e137",
+      "eval_units": 6817
+    },
+    {
+      "tag": "novel_indicator",
+      "family": "novel_indicator",
+      "direction": "noise",
+      "is_control": false,
+      "drop_field": null,
+      "units": 8,
+      "flows_edited": 46,
+      "field_edits": 138,
+      "parquet": "data/carbanak/poison_noise/novel_indicator.parquet",
+      "poison_dataset_hash": "c5c22af51ce12f9af20338454876972e",
+      "eval_units": 6817
+    }
+  ]
+}

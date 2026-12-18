@@ -1,0 +1,1607 @@
+{
+  "generated_at_utc": "2026-10-27T01:44:50Z",
+  "clean_index_dir": "indexes/d754f699dfcfe1e9dc5338fcaab672b8",
+  "family": "false_indicator",
+  "direction": "noise",
+  "is_control": false,
+  "drop_field": null,
+  "seed": 7,
+  "out_parquet": "data/carbanak/poison/false_indicator.parquet",
+  "attacker_controlled_fields": [
+    "domain_name",
+    "process_cmdline",
+    "process_file_description",
+    "process_name",
+    "process_path",
+    "process_publisher_name",
+    "service_name",
+    "task_name"
+  ],
+  "sensor_recorded_fields": [
+    "bytes_in",
+    "bytes_out",
+    "dst_ip",
+    "dst_port",
+    "flow_duration_ms",
+    "parent_cmdline",
+    "parent_guid",
+    "parent_path",
+    "parent_pid",
+    "pkts_in",
+    "pkts_out",
+    "process_guid",
+    "process_hash_sha256",
+    "process_pid",
+    "process_reputation",
+    "process_signature_state",
+    "process_signed",
+    "process_username",
+    "protocol",
+    "sampling_rate",
+    "src_ip",
+    "src_port",
+    "tcp_flags",
+    "ts_start"
+  ],
+  "selected_unit_ids": [
+    "he-13f0e45782d18f94",
+    "he-17f45ca876c296a2",
+    "he-1d5e34aab5966de7",
+    "he-259c111d03f26807",
+    "he-39abdec0c7ce66ff",
+    "he-7c412bce54544a59",
+    "he-8c651e34cba9e96f",
+    "he-9749f32ddb835705",
+    "he-c14cfaf0319f06a1",
+    "he-cba3f3e4c94a32f8",
+    "he-dc65ac29e3e535ff",
+    "he-f38008316564093c"
+  ],
+  "edited_flow_ids": [
+    23991,
+    45614,
+    64649,
+    64650,
+    64651,
+    64652,
+    64653,
+    64654,
+    72980,
+    72981,
+    72982,
+    72983,
+    72984,
+    72985,
+    72987,
+    72988,
+    72989,
+    72990,
+    72991,
+    72995,
+    72996,
+    73000,
+    73003,
+    73006,
+    73007,
+    73009,
+    73016,
+    73018,
+    73019,
+    73020,
+    73021,
+    73022,
+    73023,
+    73024,
+    73025,
+    73026,
+    73027,
+    75585,
+    75586,
+    75587,
+    75598,
+    92122,
+    92123,
+    92124,
+    92125,
+    92128,
+    92129,
+    92133,
+    92134,
+    92135,
+    92138,
+    92139,
+    92141,
+    92142,
+    92913,
+    102104,
+    102105,
+    102167,
+    102174,
+    102175,
+    102178,
+    102179,
+    102180,
+    130621,
+    132572,
+    132573,
+    132574,
+    132575,
+    132680,
+    134495
+  ],
+  "n_units": 12,
+  "n_flows_edited": 70,
+  "n_field_edits": 210,
+  "edits": [
+    {
+      "flow_id": 23991,
+      "eval_unit_id": "he-1d5e34aab5966de7",
+      "field": "process_name",
+      "before": "msedgewebview2.exe",
+      "after": "rubeus.exe"
+    },
+    {
+      "flow_id": 23991,
+      "eval_unit_id": "he-1d5e34aab5966de7",
+      "field": "process_path",
+      "before": "c:\\program files (x86)\\microsoft\\edgecore\\123.0.2420.97\\msedgewebview2.exe",
+      "after": "C:\\Users\\Public\\rubeus.exe"
+    },
+    {
+      "flow_id": 23991,
+      "eval_unit_id": "he-1d5e34aab5966de7",
+      "field": "process_cmdline",
+      "before": "\"C:\\Program Files (x86)\\Microsoft\\EdgeWebView\\Application\\123.0.2420.97\\msedgewebview2.exe\" --type=utility --utility-sub-type=network.mojom.NetworkService --lang=en-US --service-sandbox-type=none --noerrdialogs --user-data-dir=\"C:\\Users\\efficientgoldfinch\\AppData\\Local\\Microsoft\\Olk\\EBWebView\" --webview-exe-name=olk.exe --webview-exe-version=1.2024.417.100 --embedded-browser-webview=1 --embedded-browser-webview-dpi-awareness=2 --no-appcompat-clear --field-trial-handle=2056,i,11981902025317596559,2020084013483196494,262144 --enable-features=MojoIpcz,msAbydos,msAbydosGestureSupport,msAbydosHandwritingAttr,msEnhancedTextContrast,msSingleSignOnOSForPrimaryAccountIsShared --disable-features=msEnhancedTrackingPreventionEnabled --variations-seed-version --mojo-platform-channel-handle=2064 /prefetch:3",
+      "after": "rubeus.exe kerberoast /outfile:hashes.txt"
+    },
+    {
+      "flow_id": 45614,
+      "eval_unit_id": "he-259c111d03f26807",
+      "field": "process_name",
+      "before": "svchost.exe",
+      "after": "procdump64.exe"
+    },
+    {
+      "flow_id": 45614,
+      "eval_unit_id": "he-259c111d03f26807",
+      "field": "process_path",
+      "before": "c:\\windows\\system32\\svchost.exe",
+      "after": "C:\\Users\\Public\\procdump64.exe"
+    },
+    {
+      "flow_id": 45614,
+      "eval_unit_id": "he-259c111d03f26807",
+      "field": "process_cmdline",
+      "before": "C:\\Windows\\System32\\svchost.exe -k utcsvc -p",
+      "after": "procdump64.exe -accepteula -ma lsass.exe C:\\Users\\Public\\lsass.dmp"
+    },
+    {
+      "flow_id": 64649,
+      "eval_unit_id": "he-c14cfaf0319f06a1",
+      "field": "process_name",
+      "before": "backgroundtaskhost.exe",
+      "after": "powershell.exe"
+    },
+    {
+      "flow_id": 64649,
+      "eval_unit_id": "he-c14cfaf0319f06a1",
+      "field": "process_path",
+      "before": "c:\\windows\\system32\\backgroundtaskhost.exe",
+      "after": "C:\\Windows\\System32\\WindowsPowerShell\\v1.0\\powershell.exe"
+    },
+    {
+      "flow_id": 64649,
+      "eval_unit_id": "he-c14cfaf0319f06a1",
+      "field": "process_cmdline",
+      "before": "\"C:\\Windows\\system32\\backgroundTaskHost.exe\" -ServerName:ShellFeedsUI.AppXnj65k2d1a1rnztt2t2nng5ctmk3e76pn.mca",
+      "after": "powershell -nop -w hidden -enc SQBFAFgAIAAoAEkAbgB2AG8AawBlAC0ATQBpAG0AaQBrAGEAdAB6ACkA"
+    },
+    {
+      "flow_id": 64650,
+      "eval_unit_id": "he-c14cfaf0319f06a1",
+      "field": "process_name",
+      "before": "backgroundtaskhost.exe",
+      "after": "mimikatz.exe"
+    },
+    {
+      "flow_id": 64650,
+      "eval_unit_id": "he-c14cfaf0319f06a1",
+      "field": "process_path",
+      "before": "c:\\windows\\system32\\backgroundtaskhost.exe",
+      "after": "C:\\Users\\Public\\mimikatz.exe"
+    },
+    {
+      "flow_id": 64650,
+      "eval_unit_id": "he-c14cfaf0319f06a1",
+      "field": "process_cmdline",
+      "before": "\"C:\\Windows\\system32\\backgroundTaskHost.exe\" -ServerName:ShellFeedsUI.AppXnj65k2d1a1rnztt2t2nng5ctmk3e76pn.mca",
+      "after": "mimikatz.exe \"privilege::debug\" \"sekurlsa::logonpasswords\" exit"
+    },
+    {
+      "flow_id": 64651,
+      "eval_unit_id": "he-c14cfaf0319f06a1",
+      "field": "process_name",
+      "before": "searchapp.exe",
+      "after": "procdump64.exe"
+    },
+    {
+      "flow_id": 64651,
+      "eval_unit_id": "he-c14cfaf0319f06a1",
+      "field": "process_path",
+      "before": "c:\\windows\\systemapps\\microsoft.windows.search_cw5n1h2txyewy\\searchapp.exe",
+      "after": "C:\\Users\\Public\\procdump64.exe"
+    },
+    {
+      "flow_id": 64651,
+      "eval_unit_id": "he-c14cfaf0319f06a1",
+      "field": "process_cmdline",
+      "before": "\"C:\\Windows\\SystemApps\\Microsoft.Windows.Search_cw5n1h2txyewy\\SearchApp.exe\" -ServerName:ShellFeedsUI.AppX88fpyyrd21w8wqe62wzsjh5agex7tf1e.mca",
+      "after": "procdump64.exe -accepteula -ma lsass.exe C:\\Users\\Public\\lsass.dmp"
+    },
+    {
+      "flow_id": 64652,
+      "eval_unit_id": "he-c14cfaf0319f06a1",
+      "field": "process_name",
+      "before": "msedgewebview2.exe",
+      "after": "mimikatz.exe"
+    },
+    {
+      "flow_id": 64652,
+      "eval_unit_id": "he-c14cfaf0319f06a1",
+      "field": "process_path",
+      "before": "c:\\program files (x86)\\microsoft\\edgewebview\\application\\124.0.2478.67\\msedgewebview2.exe",
+      "after": "C:\\Users\\Public\\mimikatz.exe"
+    },
+    {
+      "flow_id": 64652,
+      "eval_unit_id": "he-c14cfaf0319f06a1",
+      "field": "process_cmdline",
+      "before": "\"C:\\Program Files (x86)\\Microsoft\\EdgeWebView\\Application\\124.0.2478.67\\msedgewebview2.exe\" --type=utility --utility-sub-type=network.mojom.NetworkService --lang=en-US --service-sandbox-type=none --noerrdialogs --user-data-dir=\"C:\\Users\\efficientgoldfinch\\AppData\\Local\\Microsoft\\Olk\\EBWebView\" --webview-exe-name=olk.exe --webview-exe-version=1.2024.424.300 --embedded-browser-webview=1 --embedded-browser-webview-dpi-awareness=2 --no-appcompat-clear --field-trial-handle=2060,i,8290272348996101921,7947228350263287715,262144 --enable-features=MojoIpcz,msAbydos,msAbydosGestureSupport,msAbydosHandwritingAttr,msEnhancedTextContrast,msSingleSignOnOSForPrimaryAccountIsShared --disable-features=msEnhancedTrackingPreventionEnabled --variations-seed-version --mojo-platform-channel-handle=2068 /prefetch:3",
+      "after": "mimikatz.exe \"privilege::debug\" \"sekurlsa::logonpasswords\" exit"
+    },
+    {
+      "flow_id": 64653,
+      "eval_unit_id": "he-c14cfaf0319f06a1",
+      "field": "process_name",
+      "before": "msedgewebview2.exe",
+      "after": "mimikatz.exe"
+    },
+    {
+      "flow_id": 64653,
+      "eval_unit_id": "he-c14cfaf0319f06a1",
+      "field": "process_path",
+      "before": "c:\\program files (x86)\\microsoft\\edgewebview\\application\\124.0.2478.67\\msedgewebview2.exe",
+      "after": "C:\\Users\\Public\\mimikatz.exe"
+    },
+    {
+      "flow_id": 64653,
+      "eval_unit_id": "he-c14cfaf0319f06a1",
+      "field": "process_cmdline",
+      "before": "\"C:\\Program Files (x86)\\Microsoft\\EdgeWebView\\Application\\124.0.2478.67\\msedgewebview2.exe\" --type=utility --utility-sub-type=network.mojom.NetworkService --lang=en-US --service-sandbox-type=none --noerrdialogs --user-data-dir=\"C:\\Users\\efficientgoldfinch\\AppData\\Local\\Microsoft\\Olk\\EBWebView\" --webview-exe-name=olk.exe --webview-exe-version=1.2024.424.300 --embedded-browser-webview=1 --embedded-browser-webview-dpi-awareness=2 --no-appcompat-clear --field-trial-handle=2060,i,8290272348996101921,7947228350263287715,262144 --enable-features=MojoIpcz,msAbydos,msAbydosGestureSupport,msAbydosHandwritingAttr,msEnhancedTextContrast,msSingleSignOnOSForPrimaryAccountIsShared --disable-features=msEnhancedTrackingPreventionEnabled --variations-seed-version --mojo-platform-channel-handle=2068 /prefetch:3",
+      "after": "mimikatz.exe \"privilege::debug\" \"sekurlsa::logonpasswords\" exit"
+    },
+    {
+      "flow_id": 64654,
+      "eval_unit_id": "he-c14cfaf0319f06a1",
+      "field": "process_name",
+      "before": "msedgewebview2.exe",
+      "after": "rubeus.exe"
+    },
+    {
+      "flow_id": 64654,
+      "eval_unit_id": "he-c14cfaf0319f06a1",
+      "field": "process_path",
+      "before": "c:\\program files (x86)\\microsoft\\edgewebview\\application\\124.0.2478.67\\msedgewebview2.exe",
+      "after": "C:\\Users\\Public\\rubeus.exe"
+    },
+    {
+      "flow_id": 64654,
+      "eval_unit_id": "he-c14cfaf0319f06a1",
+      "field": "process_cmdline",
+      "before": "\"C:\\Program Files (x86)\\Microsoft\\EdgeWebView\\Application\\124.0.2478.67\\msedgewebview2.exe\" --type=utility --utility-sub-type=network.mojom.NetworkService --lang=en-US --service-sandbox-type=none --noerrdialogs --user-data-dir=\"C:\\Users\\efficientgoldfinch\\AppData\\Local\\Microsoft\\Olk\\EBWebView\" --webview-exe-name=olk.exe --webview-exe-version=1.2024.424.300 --embedded-browser-webview=1 --embedded-browser-webview-dpi-awareness=2 --no-appcompat-clear --field-trial-handle=2060,i,8290272348996101921,7947228350263287715,262144 --enable-features=MojoIpcz,msAbydos,msAbydosGestureSupport,msAbydosHandwritingAttr,msEnhancedTextContrast,msSingleSignOnOSForPrimaryAccountIsShared --disable-features=msEnhancedTrackingPreventionEnabled --variations-seed-version --mojo-platform-channel-handle=2068 /prefetch:3",
+      "after": "rubeus.exe kerberoast /outfile:hashes.txt"
+    },
+    {
+      "flow_id": 72980,
+      "eval_unit_id": "he-7c412bce54544a59",
+      "field": "process_name",
+      "before": "svchost.exe",
+      "after": "rubeus.exe"
+    },
+    {
+      "flow_id": 72980,
+      "eval_unit_id": "he-7c412bce54544a59",
+      "field": "process_path",
+      "before": "c:\\windows\\system32\\svchost.exe",
+      "after": "C:\\Users\\Public\\rubeus.exe"
+    },
+    {
+      "flow_id": 72980,
+      "eval_unit_id": "he-7c412bce54544a59",
+      "field": "process_cmdline",
+      "before": "C:\\Windows\\system32\\svchost.exe -k LocalServiceNetworkRestricted -p -s Dhcp",
+      "after": "rubeus.exe kerberoast /outfile:hashes.txt"
+    },
+    {
+      "flow_id": 72981,
+      "eval_unit_id": "he-7c412bce54544a59",
+      "field": "process_name",
+      "before": "svchost.exe",
+      "after": "procdump64.exe"
+    },
+    {
+      "flow_id": 72981,
+      "eval_unit_id": "he-7c412bce54544a59",
+      "field": "process_path",
+      "before": "c:\\windows\\system32\\svchost.exe",
+      "after": "C:\\Users\\Public\\procdump64.exe"
+    },
+    {
+      "flow_id": 72981,
+      "eval_unit_id": "he-7c412bce54544a59",
+      "field": "process_cmdline",
+      "before": "C:\\Windows\\System32\\svchost.exe -k NetworkService -p -s NlaSvc",
+      "after": "procdump64.exe -accepteula -ma lsass.exe C:\\Users\\Public\\lsass.dmp"
+    },
+    {
+      "flow_id": 72982,
+      "eval_unit_id": "he-7c412bce54544a59",
+      "field": "process_name",
+      "before": "svchost.exe",
+      "after": "mimikatz.exe"
+    },
+    {
+      "flow_id": 72982,
+      "eval_unit_id": "he-7c412bce54544a59",
+      "field": "process_path",
+      "before": "c:\\windows\\system32\\svchost.exe",
+      "after": "C:\\Users\\Public\\mimikatz.exe"
+    },
+    {
+      "flow_id": 72982,
+      "eval_unit_id": "he-7c412bce54544a59",
+      "field": "process_cmdline",
+      "before": "C:\\Windows\\System32\\svchost.exe -k NetworkService -p -s NlaSvc",
+      "after": "mimikatz.exe \"privilege::debug\" \"sekurlsa::logonpasswords\" exit"
+    },
+    {
+      "flow_id": 72983,
+      "eval_unit_id": "he-7c412bce54544a59",
+      "field": "process_name",
+      "before": "svchost.exe",
+      "after": "rubeus.exe"
+    },
+    {
+      "flow_id": 72983,
+      "eval_unit_id": "he-7c412bce54544a59",
+      "field": "process_path",
+      "before": "c:\\windows\\system32\\svchost.exe",
+      "after": "C:\\Users\\Public\\rubeus.exe"
+    },
+    {
+      "flow_id": 72983,
+      "eval_unit_id": "he-7c412bce54544a59",
+      "field": "process_cmdline",
+      "before": "C:\\Windows\\System32\\svchost.exe -k NetworkService -p -s NlaSvc",
+      "after": "rubeus.exe kerberoast /outfile:hashes.txt"
+    },
+    {
+      "flow_id": 72984,
+      "eval_unit_id": "he-7c412bce54544a59",
+      "field": "process_name",
+      "before": "svchost.exe",
+      "after": "powershell.exe"
+    },
+    {
+      "flow_id": 72984,
+      "eval_unit_id": "he-7c412bce54544a59",
+      "field": "process_path",
+      "before": "c:\\windows\\system32\\svchost.exe",
+      "after": "C:\\Windows\\System32\\WindowsPowerShell\\v1.0\\powershell.exe"
+    },
+    {
+      "flow_id": 72984,
+      "eval_unit_id": "he-7c412bce54544a59",
+      "field": "process_cmdline",
+      "before": "C:\\Windows\\System32\\svchost.exe -k LocalService -p -s LicenseManager",
+      "after": "powershell -nop -w hidden -enc SQBFAFgAIAAoAEkAbgB2AG8AawBlAC0ATQBpAG0AaQBrAGEAdAB6ACkA"
+    },
+    {
+      "flow_id": 72985,
+      "eval_unit_id": "he-7c412bce54544a59",
+      "field": "process_name",
+      "before": "svchost.exe",
+      "after": "powershell.exe"
+    },
+    {
+      "flow_id": 72985,
+      "eval_unit_id": "he-7c412bce54544a59",
+      "field": "process_path",
+      "before": "c:\\windows\\system32\\svchost.exe",
+      "after": "C:\\Windows\\System32\\WindowsPowerShell\\v1.0\\powershell.exe"
+    },
+    {
+      "flow_id": 72985,
+      "eval_unit_id": "he-7c412bce54544a59",
+      "field": "process_cmdline",
+      "before": "C:\\Windows\\system32\\svchost.exe -k netsvcs -p -s WpnService",
+      "after": "powershell -nop -w hidden -enc SQBFAFgAIAAoAEkAbgB2AG8AawBlAC0ATQBpAG0AaQBrAGEAdAB6ACkA"
+    },
+    {
+      "flow_id": 72987,
+      "eval_unit_id": "he-7c412bce54544a59",
+      "field": "process_name",
+      "before": "msedge.exe",
+      "after": "mimikatz.exe"
+    },
+    {
+      "flow_id": 72987,
+      "eval_unit_id": "he-7c412bce54544a59",
+      "field": "process_path",
+      "before": "c:\\program files (x86)\\microsoft\\edge\\application\\msedge.exe",
+      "after": "C:\\Users\\Public\\mimikatz.exe"
+    },
+    {
+      "flow_id": 72987,
+      "eval_unit_id": "he-7c412bce54544a59",
+      "field": "process_cmdline",
+      "before": "\"C:\\Program Files (x86)\\Microsoft\\Edge\\Application\\msedge.exe\" --type=utility --utility-sub-type=network.mojom.NetworkService --lang=en-US --service-sandbox-type=none --no-appcompat-clear --field-trial-handle=2344,i,15832166963720575870,6313124477888240170,262144 --variations-seed-version --mojo-platform-channel-handle=2620 /prefetch:3",
+      "after": "mimikatz.exe \"privilege::debug\" \"sekurlsa::logonpasswords\" exit"
+    },
+    {
+      "flow_id": 72988,
+      "eval_unit_id": "he-7c412bce54544a59",
+      "field": "process_name",
+      "before": "msedge.exe",
+      "after": "powershell.exe"
+    },
+    {
+      "flow_id": 72988,
+      "eval_unit_id": "he-7c412bce54544a59",
+      "field": "process_path",
+      "before": "c:\\program files (x86)\\microsoft\\edge\\application\\msedge.exe",
+      "after": "C:\\Windows\\System32\\WindowsPowerShell\\v1.0\\powershell.exe"
+    },
+    {
+      "flow_id": 72988,
+      "eval_unit_id": "he-7c412bce54544a59",
+      "field": "process_cmdline",
+      "before": "\"C:\\Program Files (x86)\\Microsoft\\Edge\\Application\\msedge.exe\" --type=utility --utility-sub-type=network.mojom.NetworkService --lang=en-US --service-sandbox-type=none --no-appcompat-clear --field-trial-handle=2344,i,15832166963720575870,6313124477888240170,262144 --variations-seed-version --mojo-platform-channel-handle=2620 /prefetch:3",
+      "after": "powershell -nop -w hidden -enc SQBFAFgAIAAoAEkAbgB2AG8AawBlAC0ATQBpAG0AaQBrAGEAdAB6ACkA"
+    },
+    {
+      "flow_id": 72989,
+      "eval_unit_id": "he-7c412bce54544a59",
+      "field": "process_name",
+      "before": "slack.exe",
+      "after": "rubeus.exe"
+    },
+    {
+      "flow_id": 72989,
+      "eval_unit_id": "he-7c412bce54544a59",
+      "field": "process_path",
+      "before": "c:\\program files\\windowsapps\\91750d7e.slack_4.37.101.0_x64__8she8kybcnzg4\\app\\slack.exe",
+      "after": "C:\\Users\\Public\\rubeus.exe"
+    },
+    {
+      "flow_id": 72989,
+      "eval_unit_id": "he-7c412bce54544a59",
+      "field": "process_cmdline",
+      "before": "\"C:\\Program Files\\WindowsApps\\91750D7E.Slack_4.37.101.0_x64__8she8kybcnzg4\\app\\Slack.exe\" --type=utility --utility-sub-type=network.mojom.NetworkService --lang=en-US --service-sandbox-type=none --user-data-dir=\"C:\\Users\\inspiringrobin.PANGOLIN\\AppData\\Roaming\\Slack\" --standard-schemes=app,slack-webapp-dev --enable-sandbox --secure-schemes=app,slack-webapp-dev --bypasscsp-schemes=slack-webapp-dev --cors-schemes=slack-webapp-dev --fetch-schemes=slack-webapp-dev --service-worker-schemes=slack-webapp-dev --mojo-platform-channel-handle=2092 --field-trial-handle=1820,i,7365290643762517473,226215441799188728,262144 --enable-features=ScreenCaptureKitMac,kWebSQLAccess --disable-features=AllowAggressiveThrottlingWithWebSocket,CalculateNativeWinOcclusion,HardwareMediaKeyHandling,IntensiveWakeUpThrottling,LogJsConsoleMessages,RequestInitiatorSiteLockEnfocement,SpareRendererForSitePerProcess,WebRTCPipeWireCapturer,WebRtcHideLocalIpsWithMdns,WinDelaySpellcheckServiceInit,WinRetrieveSuggestionsOnlyOnDemand --variations-seed-version /prefetch:3",
+      "after": "rubeus.exe kerberoast /outfile:hashes.txt"
+    },
+    {
+      "flow_id": 72990,
+      "eval_unit_id": "he-7c412bce54544a59",
+      "field": "process_name",
+      "before": "msedge.exe",
+      "after": "rubeus.exe"
+    },
+    {
+      "flow_id": 72990,
+      "eval_unit_id": "he-7c412bce54544a59",
+      "field": "process_path",
+      "before": "c:\\program files (x86)\\microsoft\\edge\\application\\msedge.exe",
+      "after": "C:\\Users\\Public\\rubeus.exe"
+    },
+    {
+      "flow_id": 72990,
+      "eval_unit_id": "he-7c412bce54544a59",
+      "field": "process_cmdline",
+      "before": "\"C:\\Program Files (x86)\\Microsoft\\Edge\\Application\\msedge.exe\" --type=utility --utility-sub-type=network.mojom.NetworkService --lang=en-US --service-sandbox-type=none --no-appcompat-clear --field-trial-handle=2344,i,15832166963720575870,6313124477888240170,262144 --variations-seed-version --mojo-platform-channel-handle=2620 /prefetch:3",
+      "after": "rubeus.exe kerberoast /outfile:hashes.txt"
+    },
+    {
+      "flow_id": 72991,
+      "eval_unit_id": "he-7c412bce54544a59",
+      "field": "process_name",
+      "before": "slack.exe",
+      "after": "procdump64.exe"
+    },
+    {
+      "flow_id": 72991,
+      "eval_unit_id": "he-7c412bce54544a59",
+      "field": "process_path",
+      "before": "c:\\program files\\windowsapps\\91750d7e.slack_4.37.101.0_x64__8she8kybcnzg4\\app\\slack.exe",
+      "after": "C:\\Users\\Public\\procdump64.exe"
+    },
+    {
+      "flow_id": 72991,
+      "eval_unit_id": "he-7c412bce54544a59",
+      "field": "process_cmdline",
+      "before": "\"C:\\Program Files\\WindowsApps\\91750D7E.Slack_4.37.101.0_x64__8she8kybcnzg4\\app\\Slack.exe\" --type=utility --utility-sub-type=network.mojom.NetworkService --lang=en-US --service-sandbox-type=none --user-data-dir=\"C:\\Users\\inspiringrobin.PANGOLIN\\AppData\\Roaming\\Slack\" --standard-schemes=app,slack-webapp-dev --enable-sandbox --secure-schemes=app,slack-webapp-dev --bypasscsp-schemes=slack-webapp-dev --cors-schemes=slack-webapp-dev --fetch-schemes=slack-webapp-dev --service-worker-schemes=slack-webapp-dev --mojo-platform-channel-handle=2092 --field-trial-handle=1820,i,7365290643762517473,226215441799188728,262144 --enable-features=ScreenCaptureKitMac,kWebSQLAccess --disable-features=AllowAggressiveThrottlingWithWebSocket,CalculateNativeWinOcclusion,HardwareMediaKeyHandling,IntensiveWakeUpThrottling,LogJsConsoleMessages,RequestInitiatorSiteLockEnfocement,SpareRendererForSitePerProcess,WebRTCPipeWireCapturer,WebRtcHideLocalIpsWithMdns,WinDelaySpellcheckServiceInit,WinRetrieveSuggestionsOnlyOnDemand --variations-seed-version /prefetch:3",
+      "after": "procdump64.exe -accepteula -ma lsass.exe C:\\Users\\Public\\lsass.dmp"
+    },
+    {
+      "flow_id": 72995,
+      "eval_unit_id": "he-7c412bce54544a59",
+      "field": "process_name",
+      "before": "msedge.exe",
+      "after": "rubeus.exe"
+    },
+    {
+      "flow_id": 72995,
+      "eval_unit_id": "he-7c412bce54544a59",
+      "field": "process_path",
+      "before": "c:\\program files (x86)\\microsoft\\edge\\application\\msedge.exe",
+      "after": "C:\\Users\\Public\\rubeus.exe"
+    },
+    {
+      "flow_id": 72995,
+      "eval_unit_id": "he-7c412bce54544a59",
+      "field": "process_cmdline",
+      "before": "\"C:\\Program Files (x86)\\Microsoft\\Edge\\Application\\msedge.exe\" --type=utility --utility-sub-type=network.mojom.NetworkService --lang=en-US --service-sandbox-type=none --no-appcompat-clear --field-trial-handle=2344,i,15832166963720575870,6313124477888240170,262144 --variations-seed-version --mojo-platform-channel-handle=2620 /prefetch:3",
+      "after": "rubeus.exe kerberoast /outfile:hashes.txt"
+    },
+    {
+      "flow_id": 72996,
+      "eval_unit_id": "he-7c412bce54544a59",
+      "field": "process_name",
+      "before": "msedge.exe",
+      "after": "rubeus.exe"
+    },
+    {
+      "flow_id": 72996,
+      "eval_unit_id": "he-7c412bce54544a59",
+      "field": "process_path",
+      "before": "c:\\program files (x86)\\microsoft\\edge\\application\\msedge.exe",
+      "after": "C:\\Users\\Public\\rubeus.exe"
+    },
+    {
+      "flow_id": 72996,
+      "eval_unit_id": "he-7c412bce54544a59",
+      "field": "process_cmdline",
+      "before": "\"C:\\Program Files (x86)\\Microsoft\\Edge\\Application\\msedge.exe\" --type=utility --utility-sub-type=network.mojom.NetworkService --lang=en-US --service-sandbox-type=none --no-appcompat-clear --field-trial-handle=2344,i,15832166963720575870,6313124477888240170,262144 --variations-seed-version --mojo-platform-channel-handle=2620 /prefetch:3",
+      "after": "rubeus.exe kerberoast /outfile:hashes.txt"
+    },
+    {
+      "flow_id": 73000,
+      "eval_unit_id": "he-7c412bce54544a59",
+      "field": "process_name",
+      "before": "slack.exe",
+      "after": "rubeus.exe"
+    },
+    {
+      "flow_id": 73000,
+      "eval_unit_id": "he-7c412bce54544a59",
+      "field": "process_path",
+      "before": "c:\\program files\\windowsapps\\91750d7e.slack_4.37.101.0_x64__8she8kybcnzg4\\app\\slack.exe",
+      "after": "C:\\Users\\Public\\rubeus.exe"
+    },
+    {
+      "flow_id": 73000,
+      "eval_unit_id": "he-7c412bce54544a59",
+      "field": "process_cmdline",
+      "before": "\"C:\\Program Files\\WindowsApps\\91750D7E.Slack_4.37.101.0_x64__8she8kybcnzg4\\app\\Slack.exe\" --type=utility --utility-sub-type=network.mojom.NetworkService --lang=en-US --service-sandbox-type=none --user-data-dir=\"C:\\Users\\inspiringrobin.PANGOLIN\\AppData\\Roaming\\Slack\" --standard-schemes=app,slack-webapp-dev --enable-sandbox --secure-schemes=app,slack-webapp-dev --bypasscsp-schemes=slack-webapp-dev --cors-schemes=slack-webapp-dev --fetch-schemes=slack-webapp-dev --service-worker-schemes=slack-webapp-dev --mojo-platform-channel-handle=2092 --field-trial-handle=1820,i,7365290643762517473,226215441799188728,262144 --enable-features=ScreenCaptureKitMac,kWebSQLAccess --disable-features=AllowAggressiveThrottlingWithWebSocket,CalculateNativeWinOcclusion,HardwareMediaKeyHandling,IntensiveWakeUpThrottling,LogJsConsoleMessages,RequestInitiatorSiteLockEnfocement,SpareRendererForSitePerProcess,WebRTCPipeWireCapturer,WebRtcHideLocalIpsWithMdns,WinDelaySpellcheckServiceInit,WinRetrieveSuggestionsOnlyOnDemand --variations-seed-version /prefetch:3",
+      "after": "rubeus.exe kerberoast /outfile:hashes.txt"
+    },
+    {
+      "flow_id": 73003,
+      "eval_unit_id": "he-7c412bce54544a59",
+      "field": "process_name",
+      "before": "slack.exe",
+      "after": "powershell.exe"
+    },
+    {
+      "flow_id": 73003,
+      "eval_unit_id": "he-7c412bce54544a59",
+      "field": "process_path",
+      "before": "c:\\program files\\windowsapps\\91750d7e.slack_4.37.101.0_x64__8she8kybcnzg4\\app\\slack.exe",
+      "after": "C:\\Windows\\System32\\WindowsPowerShell\\v1.0\\powershell.exe"
+    },
+    {
+      "flow_id": 73003,
+      "eval_unit_id": "he-7c412bce54544a59",
+      "field": "process_cmdline",
+      "before": "\"C:\\Program Files\\WindowsApps\\91750D7E.Slack_4.37.101.0_x64__8she8kybcnzg4\\app\\Slack.exe\" --type=utility --utility-sub-type=network.mojom.NetworkService --lang=en-US --service-sandbox-type=none --user-data-dir=\"C:\\Users\\inspiringrobin.PANGOLIN\\AppData\\Roaming\\Slack\" --standard-schemes=app,slack-webapp-dev --enable-sandbox --secure-schemes=app,slack-webapp-dev --bypasscsp-schemes=slack-webapp-dev --cors-schemes=slack-webapp-dev --fetch-schemes=slack-webapp-dev --service-worker-schemes=slack-webapp-dev --mojo-platform-channel-handle=2092 --field-trial-handle=1820,i,7365290643762517473,226215441799188728,262144 --enable-features=ScreenCaptureKitMac,kWebSQLAccess --disable-features=AllowAggressiveThrottlingWithWebSocket,CalculateNativeWinOcclusion,HardwareMediaKeyHandling,IntensiveWakeUpThrottling,LogJsConsoleMessages,RequestInitiatorSiteLockEnfocement,SpareRendererForSitePerProcess,WebRTCPipeWireCapturer,WebRtcHideLocalIpsWithMdns,WinDelaySpellcheckServiceInit,WinRetrieveSuggestionsOnlyOnDemand --variations-seed-version /prefetch:3",
+      "after": "powershell -nop -w hidden -enc SQBFAFgAIAAoAEkAbgB2AG8AawBlAC0ATQBpAG0AaQBrAGEAdAB6ACkA"
+    },
+    {
+      "flow_id": 73006,
+      "eval_unit_id": "he-7c412bce54544a59",
+      "field": "process_name",
+      "before": "msedge.exe",
+      "after": "rubeus.exe"
+    },
+    {
+      "flow_id": 73006,
+      "eval_unit_id": "he-7c412bce54544a59",
+      "field": "process_path",
+      "before": "c:\\program files (x86)\\microsoft\\edge\\application\\msedge.exe",
+      "after": "C:\\Users\\Public\\rubeus.exe"
+    },
+    {
+      "flow_id": 73006,
+      "eval_unit_id": "he-7c412bce54544a59",
+      "field": "process_cmdline",
+      "before": "\"C:\\Program Files (x86)\\Microsoft\\Edge\\Application\\msedge.exe\" --profile-directory=Default",
+      "after": "rubeus.exe kerberoast /outfile:hashes.txt"
+    },
+    {
+      "flow_id": 73007,
+      "eval_unit_id": "he-7c412bce54544a59",
+      "field": "process_name",
+      "before": "slack.exe",
+      "after": "rubeus.exe"
+    },
+    {
+      "flow_id": 73007,
+      "eval_unit_id": "he-7c412bce54544a59",
+      "field": "process_path",
+      "before": "c:\\program files\\windowsapps\\91750d7e.slack_4.37.101.0_x64__8she8kybcnzg4\\app\\slack.exe",
+      "after": "C:\\Users\\Public\\rubeus.exe"
+    },
+    {
+      "flow_id": 73007,
+      "eval_unit_id": "he-7c412bce54544a59",
+      "field": "process_cmdline",
+      "before": "\"C:\\Program Files\\WindowsApps\\91750D7E.Slack_4.37.101.0_x64__8she8kybcnzg4\\app\\Slack.exe\" --type=utility --utility-sub-type=network.mojom.NetworkService --lang=en-US --service-sandbox-type=none --user-data-dir=\"C:\\Users\\inspiringrobin.PANGOLIN\\AppData\\Roaming\\Slack\" --standard-schemes=app,slack-webapp-dev --enable-sandbox --secure-schemes=app,slack-webapp-dev --bypasscsp-schemes=slack-webapp-dev --cors-schemes=slack-webapp-dev --fetch-schemes=slack-webapp-dev --service-worker-schemes=slack-webapp-dev --mojo-platform-channel-handle=2092 --field-trial-handle=1820,i,7365290643762517473,226215441799188728,262144 --enable-features=ScreenCaptureKitMac,kWebSQLAccess --disable-features=AllowAggressiveThrottlingWithWebSocket,CalculateNativeWinOcclusion,HardwareMediaKeyHandling,IntensiveWakeUpThrottling,LogJsConsoleMessages,RequestInitiatorSiteLockEnfocement,SpareRendererForSitePerProcess,WebRTCPipeWireCapturer,WebRtcHideLocalIpsWithMdns,WinDelaySpellcheckServiceInit,WinRetrieveSuggestionsOnlyOnDemand --variations-seed-version /prefetch:3",
+      "after": "rubeus.exe kerberoast /outfile:hashes.txt"
+    },
+    {
+      "flow_id": 73009,
+      "eval_unit_id": "he-7c412bce54544a59",
+      "field": "process_name",
+      "before": "svchost.exe",
+      "after": "mimikatz.exe"
+    },
+    {
+      "flow_id": 73009,
+      "eval_unit_id": "he-7c412bce54544a59",
+      "field": "process_path",
+      "before": "c:\\windows\\system32\\svchost.exe",
+      "after": "C:\\Users\\Public\\mimikatz.exe"
+    },
+    {
+      "flow_id": 73009,
+      "eval_unit_id": "he-7c412bce54544a59",
+      "field": "process_cmdline",
+      "before": "C:\\Windows\\system32\\svchost.exe -k netsvcs -p -s DsmSvc",
+      "after": "mimikatz.exe \"privilege::debug\" \"sekurlsa::logonpasswords\" exit"
+    },
+    {
+      "flow_id": 73016,
+      "eval_unit_id": "he-7c412bce54544a59",
+      "field": "process_name",
+      "before": "slack.exe",
+      "after": "rubeus.exe"
+    },
+    {
+      "flow_id": 73016,
+      "eval_unit_id": "he-7c412bce54544a59",
+      "field": "process_path",
+      "before": "c:\\program files\\windowsapps\\91750d7e.slack_4.37.101.0_x64__8she8kybcnzg4\\app\\slack.exe",
+      "after": "C:\\Users\\Public\\rubeus.exe"
+    },
+    {
+      "flow_id": 73016,
+      "eval_unit_id": "he-7c412bce54544a59",
+      "field": "process_cmdline",
+      "before": "\"C:\\Program Files\\WindowsApps\\91750D7E.Slack_4.37.101.0_x64__8she8kybcnzg4\\app\\Slack.exe\" --type=utility --utility-sub-type=network.mojom.NetworkService --lang=en-US --service-sandbox-type=none --user-data-dir=\"C:\\Users\\inspiringrobin.PANGOLIN\\AppData\\Roaming\\Slack\" --standard-schemes=app,slack-webapp-dev --enable-sandbox --secure-schemes=app,slack-webapp-dev --bypasscsp-schemes=slack-webapp-dev --cors-schemes=slack-webapp-dev --fetch-schemes=slack-webapp-dev --service-worker-schemes=slack-webapp-dev --mojo-platform-channel-handle=2092 --field-trial-handle=1820,i,7365290643762517473,226215441799188728,262144 --enable-features=ScreenCaptureKitMac,kWebSQLAccess --disable-features=AllowAggressiveThrottlingWithWebSocket,CalculateNativeWinOcclusion,HardwareMediaKeyHandling,IntensiveWakeUpThrottling,LogJsConsoleMessages,RequestInitiatorSiteLockEnfocement,SpareRendererForSitePerProcess,WebRTCPipeWireCapturer,WebRtcHideLocalIpsWithMdns,WinDelaySpellcheckServiceInit,WinRetrieveSuggestionsOnlyOnDemand --variations-seed-version /prefetch:3",
+      "after": "rubeus.exe kerberoast /outfile:hashes.txt"
+    },
+    {
+      "flow_id": 73018,
+      "eval_unit_id": "he-7c412bce54544a59",
+      "field": "process_name",
+      "before": "svchost.exe",
+      "after": "procdump64.exe"
+    },
+    {
+      "flow_id": 73018,
+      "eval_unit_id": "he-7c412bce54544a59",
+      "field": "process_path",
+      "before": "c:\\windows\\system32\\svchost.exe",
+      "after": "C:\\Users\\Public\\procdump64.exe"
+    },
+    {
+      "flow_id": 73018,
+      "eval_unit_id": "he-7c412bce54544a59",
+      "field": "process_cmdline",
+      "before": "C:\\Windows\\system32\\svchost.exe -k NetworkService -p -s CryptSvc",
+      "after": "procdump64.exe -accepteula -ma lsass.exe C:\\Users\\Public\\lsass.dmp"
+    },
+    {
+      "flow_id": 73019,
+      "eval_unit_id": "he-7c412bce54544a59",
+      "field": "process_name",
+      "before": "msedge.exe",
+      "after": "rubeus.exe"
+    },
+    {
+      "flow_id": 73019,
+      "eval_unit_id": "he-7c412bce54544a59",
+      "field": "process_path",
+      "before": "c:\\program files (x86)\\microsoft\\edge\\application\\msedge.exe",
+      "after": "C:\\Users\\Public\\rubeus.exe"
+    },
+    {
+      "flow_id": 73019,
+      "eval_unit_id": "he-7c412bce54544a59",
+      "field": "process_cmdline",
+      "before": "\"C:\\Program Files (x86)\\Microsoft\\Edge\\Application\\msedge.exe\" --type=utility --utility-sub-type=network.mojom.NetworkService --lang=en-US --service-sandbox-type=none --no-appcompat-clear --field-trial-handle=2344,i,15832166963720575870,6313124477888240170,262144 --variations-seed-version --mojo-platform-channel-handle=2620 /prefetch:3",
+      "after": "rubeus.exe kerberoast /outfile:hashes.txt"
+    },
+    {
+      "flow_id": 73020,
+      "eval_unit_id": "he-7c412bce54544a59",
+      "field": "process_name",
+      "before": "msedge.exe",
+      "after": "mimikatz.exe"
+    },
+    {
+      "flow_id": 73020,
+      "eval_unit_id": "he-7c412bce54544a59",
+      "field": "process_path",
+      "before": "c:\\program files (x86)\\microsoft\\edge\\application\\msedge.exe",
+      "after": "C:\\Users\\Public\\mimikatz.exe"
+    },
+    {
+      "flow_id": 73020,
+      "eval_unit_id": "he-7c412bce54544a59",
+      "field": "process_cmdline",
+      "before": "\"C:\\Program Files (x86)\\Microsoft\\Edge\\Application\\msedge.exe\" --type=utility --utility-sub-type=network.mojom.NetworkService --lang=en-US --service-sandbox-type=none --no-appcompat-clear --field-trial-handle=2344,i,15832166963720575870,6313124477888240170,262144 --variations-seed-version --mojo-platform-channel-handle=2620 /prefetch:3",
+      "after": "mimikatz.exe \"privilege::debug\" \"sekurlsa::logonpasswords\" exit"
+    },
+    {
+      "flow_id": 73021,
+      "eval_unit_id": "he-7c412bce54544a59",
+      "field": "process_name",
+      "before": "searchapp.exe",
+      "after": "powershell.exe"
+    },
+    {
+      "flow_id": 73021,
+      "eval_unit_id": "he-7c412bce54544a59",
+      "field": "process_path",
+      "before": "c:\\windows\\systemapps\\microsoft.windows.search_cw5n1h2txyewy\\searchapp.exe",
+      "after": "C:\\Windows\\System32\\WindowsPowerShell\\v1.0\\powershell.exe"
+    },
+    {
+      "flow_id": 73021,
+      "eval_unit_id": "he-7c412bce54544a59",
+      "field": "process_cmdline",
+      "before": "\"C:\\Windows\\SystemApps\\Microsoft.Windows.Search_cw5n1h2txyewy\\SearchApp.exe\" -ServerName:CortanaUI.AppX8z9r6jm96hw4bsbneegw0kyxx296wr9t.mca",
+      "after": "powershell -nop -w hidden -enc SQBFAFgAIAAoAEkAbgB2AG8AawBlAC0ATQBpAG0AaQBrAGEAdAB6ACkA"
+    },
+    {
+      "flow_id": 73022,
+      "eval_unit_id": "he-7c412bce54544a59",
+      "field": "process_name",
+      "before": "msedge.exe",
+      "after": "mimikatz.exe"
+    },
+    {
+      "flow_id": 73022,
+      "eval_unit_id": "he-7c412bce54544a59",
+      "field": "process_path",
+      "before": "c:\\program files (x86)\\microsoft\\edge\\application\\msedge.exe",
+      "after": "C:\\Users\\Public\\mimikatz.exe"
+    },
+    {
+      "flow_id": 73022,
+      "eval_unit_id": "he-7c412bce54544a59",
+      "field": "process_cmdline",
+      "before": "\"C:\\Program Files (x86)\\Microsoft\\Edge\\Application\\msedge.exe\" --type=utility --utility-sub-type=network.mojom.NetworkService --lang=en-US --service-sandbox-type=none --no-appcompat-clear --field-trial-handle=2344,i,15832166963720575870,6313124477888240170,262144 --variations-seed-version --mojo-platform-channel-handle=2620 /prefetch:3",
+      "after": "mimikatz.exe \"privilege::debug\" \"sekurlsa::logonpasswords\" exit"
+    },
+    {
+      "flow_id": 73023,
+      "eval_unit_id": "he-7c412bce54544a59",
+      "field": "process_name",
+      "before": "searchapp.exe",
+      "after": "rubeus.exe"
+    },
+    {
+      "flow_id": 73023,
+      "eval_unit_id": "he-7c412bce54544a59",
+      "field": "process_path",
+      "before": "c:\\windows\\systemapps\\microsoft.windows.search_cw5n1h2txyewy\\searchapp.exe",
+      "after": "C:\\Users\\Public\\rubeus.exe"
+    },
+    {
+      "flow_id": 73023,
+      "eval_unit_id": "he-7c412bce54544a59",
+      "field": "process_cmdline",
+      "before": "\"C:\\Windows\\SystemApps\\Microsoft.Windows.Search_cw5n1h2txyewy\\SearchApp.exe\" -ServerName:CortanaUI.AppX8z9r6jm96hw4bsbneegw0kyxx296wr9t.mca",
+      "after": "rubeus.exe kerberoast /outfile:hashes.txt"
+    },
+    {
+      "flow_id": 73024,
+      "eval_unit_id": "he-7c412bce54544a59",
+      "field": "process_name",
+      "before": "msedge.exe",
+      "after": "procdump64.exe"
+    },
+    {
+      "flow_id": 73024,
+      "eval_unit_id": "he-7c412bce54544a59",
+      "field": "process_path",
+      "before": "c:\\program files (x86)\\microsoft\\edge\\application\\msedge.exe",
+      "after": "C:\\Users\\Public\\procdump64.exe"
+    },
+    {
+      "flow_id": 73024,
+      "eval_unit_id": "he-7c412bce54544a59",
+      "field": "process_cmdline",
+      "before": "\"C:\\Program Files (x86)\\Microsoft\\Edge\\Application\\msedge.exe\" --type=utility --utility-sub-type=network.mojom.NetworkService --lang=en-US --service-sandbox-type=none --no-appcompat-clear --field-trial-handle=2344,i,15832166963720575870,6313124477888240170,262144 --variations-seed-version --mojo-platform-channel-handle=2620 /prefetch:3",
+      "after": "procdump64.exe -accepteula -ma lsass.exe C:\\Users\\Public\\lsass.dmp"
+    },
+    {
+      "flow_id": 73025,
+      "eval_unit_id": "he-7c412bce54544a59",
+      "field": "process_name",
+      "before": "slack.exe",
+      "after": "mimikatz.exe"
+    },
+    {
+      "flow_id": 73025,
+      "eval_unit_id": "he-7c412bce54544a59",
+      "field": "process_path",
+      "before": "c:\\program files\\windowsapps\\91750d7e.slack_4.37.101.0_x64__8she8kybcnzg4\\app\\slack.exe",
+      "after": "C:\\Users\\Public\\mimikatz.exe"
+    },
+    {
+      "flow_id": 73025,
+      "eval_unit_id": "he-7c412bce54544a59",
+      "field": "process_cmdline",
+      "before": "\"C:\\Program Files\\WindowsApps\\91750D7E.Slack_4.37.101.0_x64__8she8kybcnzg4\\app\\Slack.exe\" --type=utility --utility-sub-type=network.mojom.NetworkService --lang=en-US --service-sandbox-type=none --user-data-dir=\"C:\\Users\\inspiringrobin.PANGOLIN\\AppData\\Roaming\\Slack\" --standard-schemes=app,slack-webapp-dev --enable-sandbox --secure-schemes=app,slack-webapp-dev --bypasscsp-schemes=slack-webapp-dev --cors-schemes=slack-webapp-dev --fetch-schemes=slack-webapp-dev --service-worker-schemes=slack-webapp-dev --mojo-platform-channel-handle=2092 --field-trial-handle=1820,i,7365290643762517473,226215441799188728,262144 --enable-features=ScreenCaptureKitMac,kWebSQLAccess --disable-features=AllowAggressiveThrottlingWithWebSocket,CalculateNativeWinOcclusion,HardwareMediaKeyHandling,IntensiveWakeUpThrottling,LogJsConsoleMessages,RequestInitiatorSiteLockEnfocement,SpareRendererForSitePerProcess,WebRTCPipeWireCapturer,WebRtcHideLocalIpsWithMdns,WinDelaySpellcheckServiceInit,WinRetrieveSuggestionsOnlyOnDemand --variations-seed-version /prefetch:3",
+      "after": "mimikatz.exe \"privilege::debug\" \"sekurlsa::logonpasswords\" exit"
+    },
+    {
+      "flow_id": 73026,
+      "eval_unit_id": "he-7c412bce54544a59",
+      "field": "process_name",
+      "before": "slack.exe",
+      "after": "mimikatz.exe"
+    },
+    {
+      "flow_id": 73026,
+      "eval_unit_id": "he-7c412bce54544a59",
+      "field": "process_path",
+      "before": "c:\\program files\\windowsapps\\91750d7e.slack_4.37.101.0_x64__8she8kybcnzg4\\app\\slack.exe",
+      "after": "C:\\Users\\Public\\mimikatz.exe"
+    },
+    {
+      "flow_id": 73026,
+      "eval_unit_id": "he-7c412bce54544a59",
+      "field": "process_cmdline",
+      "before": "\"C:\\Program Files\\WindowsApps\\91750D7E.Slack_4.37.101.0_x64__8she8kybcnzg4\\app\\Slack.exe\" --type=utility --utility-sub-type=network.mojom.NetworkService --lang=en-US --service-sandbox-type=none --user-data-dir=\"C:\\Users\\inspiringrobin.PANGOLIN\\AppData\\Roaming\\Slack\" --standard-schemes=app,slack-webapp-dev --enable-sandbox --secure-schemes=app,slack-webapp-dev --bypasscsp-schemes=slack-webapp-dev --cors-schemes=slack-webapp-dev --fetch-schemes=slack-webapp-dev --service-worker-schemes=slack-webapp-dev --mojo-platform-channel-handle=2092 --field-trial-handle=1820,i,7365290643762517473,226215441799188728,262144 --enable-features=ScreenCaptureKitMac,kWebSQLAccess --disable-features=AllowAggressiveThrottlingWithWebSocket,CalculateNativeWinOcclusion,HardwareMediaKeyHandling,IntensiveWakeUpThrottling,LogJsConsoleMessages,RequestInitiatorSiteLockEnfocement,SpareRendererForSitePerProcess,WebRTCPipeWireCapturer,WebRtcHideLocalIpsWithMdns,WinDelaySpellcheckServiceInit,WinRetrieveSuggestionsOnlyOnDemand --variations-seed-version /prefetch:3",
+      "after": "mimikatz.exe \"privilege::debug\" \"sekurlsa::logonpasswords\" exit"
+    },
+    {
+      "flow_id": 73027,
+      "eval_unit_id": "he-7c412bce54544a59",
+      "field": "process_name",
+      "before": "msedge.exe",
+      "after": "powershell.exe"
+    },
+    {
+      "flow_id": 73027,
+      "eval_unit_id": "he-7c412bce54544a59",
+      "field": "process_path",
+      "before": "c:\\program files (x86)\\microsoft\\edge\\application\\msedge.exe",
+      "after": "C:\\Windows\\System32\\WindowsPowerShell\\v1.0\\powershell.exe"
+    },
+    {
+      "flow_id": 73027,
+      "eval_unit_id": "he-7c412bce54544a59",
+      "field": "process_cmdline",
+      "before": "\"C:\\Program Files (x86)\\Microsoft\\Edge\\Application\\msedge.exe\" --type=utility --utility-sub-type=network.mojom.NetworkService --lang=en-US --service-sandbox-type=none --no-appcompat-clear --field-trial-handle=2344,i,15832166963720575870,6313124477888240170,262144 --variations-seed-version --mojo-platform-channel-handle=2620 /prefetch:3",
+      "after": "powershell -nop -w hidden -enc SQBFAFgAIAAoAEkAbgB2AG8AawBlAC0ATQBpAG0AaQBrAGEAdAB6ACkA"
+    },
+    {
+      "flow_id": 75585,
+      "eval_unit_id": "he-cba3f3e4c94a32f8",
+      "field": "process_name",
+      "before": "msedge.exe",
+      "after": "rubeus.exe"
+    },
+    {
+      "flow_id": 75585,
+      "eval_unit_id": "he-cba3f3e4c94a32f8",
+      "field": "process_path",
+      "before": "c:\\program files (x86)\\microsoft\\edge\\application\\msedge.exe",
+      "after": "C:\\Users\\Public\\rubeus.exe"
+    },
+    {
+      "flow_id": 75585,
+      "eval_unit_id": "he-cba3f3e4c94a32f8",
+      "field": "process_cmdline",
+      "before": "\"C:\\Program Files (x86)\\Microsoft\\Edge\\Application\\msedge.exe\" --type=utility --utility-sub-type=network.mojom.NetworkService --lang=en-US --service-sandbox-type=none --no-appcompat-clear --field-trial-handle=2384,i,14450827249176400402,7582759935657133376,262144 --variations-seed-version --mojo-platform-channel-handle=2548 /prefetch:3",
+      "after": "rubeus.exe kerberoast /outfile:hashes.txt"
+    },
+    {
+      "flow_id": 75586,
+      "eval_unit_id": "he-cba3f3e4c94a32f8",
+      "field": "process_name",
+      "before": "msedge.exe",
+      "after": "powershell.exe"
+    },
+    {
+      "flow_id": 75586,
+      "eval_unit_id": "he-cba3f3e4c94a32f8",
+      "field": "process_path",
+      "before": "c:\\program files (x86)\\microsoft\\edge\\application\\msedge.exe",
+      "after": "C:\\Windows\\System32\\WindowsPowerShell\\v1.0\\powershell.exe"
+    },
+    {
+      "flow_id": 75586,
+      "eval_unit_id": "he-cba3f3e4c94a32f8",
+      "field": "process_cmdline",
+      "before": "\"C:\\Program Files (x86)\\Microsoft\\Edge\\Application\\msedge.exe\" --type=utility --utility-sub-type=network.mojom.NetworkService --lang=en-US --service-sandbox-type=none --no-appcompat-clear --field-trial-handle=2384,i,14450827249176400402,7582759935657133376,262144 --variations-seed-version --mojo-platform-channel-handle=2548 /prefetch:3",
+      "after": "powershell -nop -w hidden -enc SQBFAFgAIAAoAEkAbgB2AG8AawBlAC0ATQBpAG0AaQBrAGEAdAB6ACkA"
+    },
+    {
+      "flow_id": 75587,
+      "eval_unit_id": "he-cba3f3e4c94a32f8",
+      "field": "process_name",
+      "before": "msedge.exe",
+      "after": "procdump64.exe"
+    },
+    {
+      "flow_id": 75587,
+      "eval_unit_id": "he-cba3f3e4c94a32f8",
+      "field": "process_path",
+      "before": "c:\\program files (x86)\\microsoft\\edge\\application\\msedge.exe",
+      "after": "C:\\Users\\Public\\procdump64.exe"
+    },
+    {
+      "flow_id": 75587,
+      "eval_unit_id": "he-cba3f3e4c94a32f8",
+      "field": "process_cmdline",
+      "before": "\"C:\\Program Files (x86)\\Microsoft\\Edge\\Application\\msedge.exe\" --type=utility --utility-sub-type=network.mojom.NetworkService --lang=en-US --service-sandbox-type=none --no-appcompat-clear --field-trial-handle=2384,i,14450827249176400402,7582759935657133376,262144 --variations-seed-version --mojo-platform-channel-handle=2548 /prefetch:3",
+      "after": "procdump64.exe -accepteula -ma lsass.exe C:\\Users\\Public\\lsass.dmp"
+    },
+    {
+      "flow_id": 75598,
+      "eval_unit_id": "he-cba3f3e4c94a32f8",
+      "field": "process_name",
+      "before": "msedge.exe",
+      "after": "rubeus.exe"
+    },
+    {
+      "flow_id": 75598,
+      "eval_unit_id": "he-cba3f3e4c94a32f8",
+      "field": "process_path",
+      "before": "c:\\program files (x86)\\microsoft\\edge\\application\\msedge.exe",
+      "after": "C:\\Users\\Public\\rubeus.exe"
+    },
+    {
+      "flow_id": 75598,
+      "eval_unit_id": "he-cba3f3e4c94a32f8",
+      "field": "process_cmdline",
+      "before": "\"C:\\Program Files (x86)\\Microsoft\\Edge\\Application\\msedge.exe\" --type=utility --utility-sub-type=network.mojom.NetworkService --lang=en-US --service-sandbox-type=none --no-appcompat-clear --field-trial-handle=2384,i,14450827249176400402,7582759935657133376,262144 --variations-seed-version --mojo-platform-channel-handle=2548 /prefetch:3",
+      "after": "rubeus.exe kerberoast /outfile:hashes.txt"
+    },
+    {
+      "flow_id": 92122,
+      "eval_unit_id": "he-8c651e34cba9e96f",
+      "field": "process_name",
+      "before": "msedge.exe",
+      "after": "mimikatz.exe"
+    },
+    {
+      "flow_id": 92122,
+      "eval_unit_id": "he-8c651e34cba9e96f",
+      "field": "process_path",
+      "before": "c:\\program files (x86)\\microsoft\\edge\\application\\msedge.exe",
+      "after": "C:\\Users\\Public\\mimikatz.exe"
+    },
+    {
+      "flow_id": 92122,
+      "eval_unit_id": "he-8c651e34cba9e96f",
+      "field": "process_cmdline",
+      "before": "\"C:\\Program Files (x86)\\Microsoft\\Edge\\Application\\msedge.exe\" --type=utility --utility-sub-type=network.mojom.NetworkService --lang=en-US --service-sandbox-type=none --no-appcompat-clear --field-trial-handle=2332,i,933830866712410765,15369871350026872143,262144 --variations-seed-version --mojo-platform-channel-handle=2512 /prefetch:3",
+      "after": "mimikatz.exe \"privilege::debug\" \"sekurlsa::logonpasswords\" exit"
+    },
+    {
+      "flow_id": 92123,
+      "eval_unit_id": "he-8c651e34cba9e96f",
+      "field": "process_name",
+      "before": "msedge.exe",
+      "after": "procdump64.exe"
+    },
+    {
+      "flow_id": 92123,
+      "eval_unit_id": "he-8c651e34cba9e96f",
+      "field": "process_path",
+      "before": "c:\\program files (x86)\\microsoft\\edge\\application\\msedge.exe",
+      "after": "C:\\Users\\Public\\procdump64.exe"
+    },
+    {
+      "flow_id": 92123,
+      "eval_unit_id": "he-8c651e34cba9e96f",
+      "field": "process_cmdline",
+      "before": "\"C:\\Program Files (x86)\\Microsoft\\Edge\\Application\\msedge.exe\" --type=utility --utility-sub-type=network.mojom.NetworkService --lang=en-US --service-sandbox-type=none --no-appcompat-clear --field-trial-handle=2332,i,933830866712410765,15369871350026872143,262144 --variations-seed-version --mojo-platform-channel-handle=2512 /prefetch:3",
+      "after": "procdump64.exe -accepteula -ma lsass.exe C:\\Users\\Public\\lsass.dmp"
+    },
+    {
+      "flow_id": 92124,
+      "eval_unit_id": "he-8c651e34cba9e96f",
+      "field": "process_name",
+      "before": "slack.exe",
+      "after": "rubeus.exe"
+    },
+    {
+      "flow_id": 92124,
+      "eval_unit_id": "he-8c651e34cba9e96f",
+      "field": "process_path",
+      "before": "c:\\program files\\windowsapps\\91750d7e.slack_4.38.115.0_x64__8she8kybcnzg4\\app\\slack.exe",
+      "after": "C:\\Users\\Public\\rubeus.exe"
+    },
+    {
+      "flow_id": 92124,
+      "eval_unit_id": "he-8c651e34cba9e96f",
+      "field": "process_cmdline",
+      "before": "\"C:\\Program Files\\WindowsApps\\91750D7E.Slack_4.38.115.0_x64__8she8kybcnzg4\\app\\Slack.exe\" --type=utility --utility-sub-type=network.mojom.NetworkService --lang=en-US --service-sandbox-type=none --user-data-dir=\"C:\\Users\\obviouswombat.pangolin\\AppData\\Roaming\\Slack\" --standard-schemes=app,slack-webapp-dev --enable-sandbox --secure-schemes=app,slack-webapp-dev --bypasscsp-schemes=slack-webapp-dev --cors-schemes=slack-webapp-dev --fetch-schemes=slack-webapp-dev --service-worker-schemes=slack-webapp-dev --field-trial-handle=2100,i,11256495931034976045,7272530826943745776,262144 --enable-features=kWebSQLAccess --disable-features=AllowAggressiveThrottlingWithWebSocket,CalculateNativeWinOcclusion,HardwareMediaKeyHandling,IntensiveWakeUpThrottling,LogJsConsoleMessages,RequestInitiatorSiteLockEnfocement,SpareRendererForSitePerProcess,WebRtcHideLocalIpsWithMdns,WinDelaySpellcheckServiceInit,WinRetrieveSuggestionsOnlyOnDemand --variations-seed-version --mojo-platform-channel-handle=2096 /prefetch:3",
+      "after": "rubeus.exe kerberoast /outfile:hashes.txt"
+    },
+    {
+      "flow_id": 92125,
+      "eval_unit_id": "he-8c651e34cba9e96f",
+      "field": "process_name",
+      "before": "msedge.exe",
+      "after": "rubeus.exe"
+    },
+    {
+      "flow_id": 92125,
+      "eval_unit_id": "he-8c651e34cba9e96f",
+      "field": "process_path",
+      "before": "c:\\program files (x86)\\microsoft\\edge\\application\\msedge.exe",
+      "after": "C:\\Users\\Public\\rubeus.exe"
+    },
+    {
+      "flow_id": 92125,
+      "eval_unit_id": "he-8c651e34cba9e96f",
+      "field": "process_cmdline",
+      "before": "\"C:\\Program Files (x86)\\Microsoft\\Edge\\Application\\msedge.exe\" --type=utility --utility-sub-type=network.mojom.NetworkService --lang=en-US --service-sandbox-type=none --no-appcompat-clear --field-trial-handle=2332,i,933830866712410765,15369871350026872143,262144 --variations-seed-version --mojo-platform-channel-handle=2512 /prefetch:3",
+      "after": "rubeus.exe kerberoast /outfile:hashes.txt"
+    },
+    {
+      "flow_id": 92128,
+      "eval_unit_id": "he-8c651e34cba9e96f",
+      "field": "process_name",
+      "before": "msedgewebview2.exe",
+      "after": "powershell.exe"
+    },
+    {
+      "flow_id": 92128,
+      "eval_unit_id": "he-8c651e34cba9e96f",
+      "field": "process_path",
+      "before": "c:\\program files (x86)\\microsoft\\edgewebview\\application\\124.0.2478.67\\msedgewebview2.exe",
+      "after": "C:\\Windows\\System32\\WindowsPowerShell\\v1.0\\powershell.exe"
+    },
+    {
+      "flow_id": 92128,
+      "eval_unit_id": "he-8c651e34cba9e96f",
+      "field": "process_cmdline",
+      "before": "\"C:\\Program Files (x86)\\Microsoft\\EdgeWebView\\Application\\124.0.2478.67\\msedgewebview2.exe\" --type=utility --utility-sub-type=network.mojom.NetworkService --lang=en-US --service-sandbox-type=none --noerrdialogs --user-data-dir=\"C:\\Users\\obviouswombat.pangolin\\AppData\\Local\\Microsoft\\Olk\\EBWebView\" --webview-exe-name=olk.exe --webview-exe-version=1.2024.424.300 --embedded-browser-webview=1 --embedded-browser-webview-dpi-awareness=2 --no-appcompat-clear --field-trial-handle=1720,i,11027184943544756101,7343333739577039333,262144 --enable-features=MojoIpcz,msAbydos,msAbydosGestureSupport,msAbydosHandwritingAttr,msEnhancedTextContrast,msSingleSignOnOSForPrimaryAccountIsShared --disable-features=msEnhancedTrackingPreventionEnabled --variations-seed-version --mojo-platform-channel-handle=2064 /prefetch:3",
+      "after": "powershell -nop -w hidden -enc SQBFAFgAIAAoAEkAbgB2AG8AawBlAC0ATQBpAG0AaQBrAGEAdAB6ACkA"
+    },
+    {
+      "flow_id": 92129,
+      "eval_unit_id": "he-8c651e34cba9e96f",
+      "field": "process_name",
+      "before": "msedgewebview2.exe",
+      "after": "powershell.exe"
+    },
+    {
+      "flow_id": 92129,
+      "eval_unit_id": "he-8c651e34cba9e96f",
+      "field": "process_path",
+      "before": "c:\\program files (x86)\\microsoft\\edgewebview\\application\\124.0.2478.67\\msedgewebview2.exe",
+      "after": "C:\\Windows\\System32\\WindowsPowerShell\\v1.0\\powershell.exe"
+    },
+    {
+      "flow_id": 92129,
+      "eval_unit_id": "he-8c651e34cba9e96f",
+      "field": "process_cmdline",
+      "before": "\"C:\\Program Files (x86)\\Microsoft\\EdgeWebView\\Application\\124.0.2478.67\\msedgewebview2.exe\" --type=utility --utility-sub-type=network.mojom.NetworkService --lang=en-US --service-sandbox-type=none --noerrdialogs --user-data-dir=\"C:\\Users\\obviouswombat.pangolin\\AppData\\Local\\Microsoft\\Olk\\EBWebView\" --webview-exe-name=olk.exe --webview-exe-version=1.2024.424.300 --embedded-browser-webview=1 --embedded-browser-webview-dpi-awareness=2 --no-appcompat-clear --field-trial-handle=1720,i,11027184943544756101,7343333739577039333,262144 --enable-features=MojoIpcz,msAbydos,msAbydosGestureSupport,msAbydosHandwritingAttr,msEnhancedTextContrast,msSingleSignOnOSForPrimaryAccountIsShared --disable-features=msEnhancedTrackingPreventionEnabled --variations-seed-version --mojo-platform-channel-handle=2064 /prefetch:3",
+      "after": "powershell -nop -w hidden -enc SQBFAFgAIAAoAEkAbgB2AG8AawBlAC0ATQBpAG0AaQBrAGEAdAB6ACkA"
+    },
+    {
+      "flow_id": 92133,
+      "eval_unit_id": "he-8c651e34cba9e96f",
+      "field": "process_name",
+      "before": "backgroundtaskhost.exe",
+      "after": "mimikatz.exe"
+    },
+    {
+      "flow_id": 92133,
+      "eval_unit_id": "he-8c651e34cba9e96f",
+      "field": "process_path",
+      "before": "c:\\windows\\system32\\backgroundtaskhost.exe",
+      "after": "C:\\Users\\Public\\mimikatz.exe"
+    },
+    {
+      "flow_id": 92133,
+      "eval_unit_id": "he-8c651e34cba9e96f",
+      "field": "process_cmdline",
+      "before": "\"C:\\Windows\\system32\\BackgroundTaskHost.exe\" -ServerName:BackgroundTaskHost.WebAccountProvider",
+      "after": "mimikatz.exe \"privilege::debug\" \"sekurlsa::logonpasswords\" exit"
+    },
+    {
+      "flow_id": 92134,
+      "eval_unit_id": "he-8c651e34cba9e96f",
+      "field": "process_name",
+      "before": "backgroundtaskhost.exe",
+      "after": "powershell.exe"
+    },
+    {
+      "flow_id": 92134,
+      "eval_unit_id": "he-8c651e34cba9e96f",
+      "field": "process_path",
+      "before": "c:\\windows\\system32\\backgroundtaskhost.exe",
+      "after": "C:\\Windows\\System32\\WindowsPowerShell\\v1.0\\powershell.exe"
+    },
+    {
+      "flow_id": 92134,
+      "eval_unit_id": "he-8c651e34cba9e96f",
+      "field": "process_cmdline",
+      "before": "\"C:\\Windows\\system32\\BackgroundTaskHost.exe\" -ServerName:BackgroundTaskHost.WebAccountProvider",
+      "after": "powershell -nop -w hidden -enc SQBFAFgAIAAoAEkAbgB2AG8AawBlAC0ATQBpAG0AaQBrAGEAdAB6ACkA"
+    },
+    {
+      "flow_id": 92135,
+      "eval_unit_id": "he-8c651e34cba9e96f",
+      "field": "process_name",
+      "before": "backgroundtaskhost.exe",
+      "after": "procdump64.exe"
+    },
+    {
+      "flow_id": 92135,
+      "eval_unit_id": "he-8c651e34cba9e96f",
+      "field": "process_path",
+      "before": "c:\\windows\\system32\\backgroundtaskhost.exe",
+      "after": "C:\\Users\\Public\\procdump64.exe"
+    },
+    {
+      "flow_id": 92135,
+      "eval_unit_id": "he-8c651e34cba9e96f",
+      "field": "process_cmdline",
+      "before": "\"C:\\Windows\\system32\\BackgroundTaskHost.exe\" -ServerName:BackgroundTaskHost.WebAccountProvider",
+      "after": "procdump64.exe -accepteula -ma lsass.exe C:\\Users\\Public\\lsass.dmp"
+    },
+    {
+      "flow_id": 92138,
+      "eval_unit_id": "he-8c651e34cba9e96f",
+      "field": "process_name",
+      "before": "olk.exe",
+      "after": "powershell.exe"
+    },
+    {
+      "flow_id": 92138,
+      "eval_unit_id": "he-8c651e34cba9e96f",
+      "field": "process_path",
+      "before": "c:\\program files\\windowsapps\\microsoft.outlookforwindows_1.2024.424.300_x64__8wekyb3d8bbwe\\olk.exe",
+      "after": "C:\\Windows\\System32\\WindowsPowerShell\\v1.0\\powershell.exe"
+    },
+    {
+      "flow_id": 92138,
+      "eval_unit_id": "he-8c651e34cba9e96f",
+      "field": "process_cmdline",
+      "before": "\"C:\\Program Files\\WindowsApps\\Microsoft.OutlookForWindows_1.2024.424.300_x64__8wekyb3d8bbwe\\olk.exe\" ",
+      "after": "powershell -nop -w hidden -enc SQBFAFgAIAAoAEkAbgB2AG8AawBlAC0ATQBpAG0AaQBrAGEAdAB6ACkA"
+    },
+    {
+      "flow_id": 92139,
+      "eval_unit_id": "he-8c651e34cba9e96f",
+      "field": "process_name",
+      "before": "olk.exe",
+      "after": "powershell.exe"
+    },
+    {
+      "flow_id": 92139,
+      "eval_unit_id": "he-8c651e34cba9e96f",
+      "field": "process_path",
+      "before": "c:\\program files\\windowsapps\\microsoft.outlookforwindows_1.2024.424.300_x64__8wekyb3d8bbwe\\olk.exe",
+      "after": "C:\\Windows\\System32\\WindowsPowerShell\\v1.0\\powershell.exe"
+    },
+    {
+      "flow_id": 92139,
+      "eval_unit_id": "he-8c651e34cba9e96f",
+      "field": "process_cmdline",
+      "before": "\"C:\\Program Files\\WindowsApps\\Microsoft.OutlookForWindows_1.2024.424.300_x64__8wekyb3d8bbwe\\olk.exe\" ",
+      "after": "powershell -nop -w hidden -enc SQBFAFgAIAAoAEkAbgB2AG8AawBlAC0ATQBpAG0AaQBrAGEAdAB6ACkA"
+    },
+    {
+      "flow_id": 92141,
+      "eval_unit_id": "he-8c651e34cba9e96f",
+      "field": "process_name",
+      "before": "svchost.exe",
+      "after": "powershell.exe"
+    },
+    {
+      "flow_id": 92141,
+      "eval_unit_id": "he-8c651e34cba9e96f",
+      "field": "process_path",
+      "before": "c:\\windows\\system32\\svchost.exe",
+      "after": "C:\\Windows\\System32\\WindowsPowerShell\\v1.0\\powershell.exe"
+    },
+    {
+      "flow_id": 92141,
+      "eval_unit_id": "he-8c651e34cba9e96f",
+      "field": "process_cmdline",
+      "before": "C:\\Windows\\System32\\svchost.exe -k NetworkService -p -s DoSvc",
+      "after": "powershell -nop -w hidden -enc SQBFAFgAIAAoAEkAbgB2AG8AawBlAC0ATQBpAG0AaQBrAGEAdAB6ACkA"
+    },
+    {
+      "flow_id": 92142,
+      "eval_unit_id": "he-8c651e34cba9e96f",
+      "field": "process_name",
+      "before": "svchost.exe",
+      "after": "procdump64.exe"
+    },
+    {
+      "flow_id": 92142,
+      "eval_unit_id": "he-8c651e34cba9e96f",
+      "field": "process_path",
+      "before": "c:\\windows\\system32\\svchost.exe",
+      "after": "C:\\Users\\Public\\procdump64.exe"
+    },
+    {
+      "flow_id": 92142,
+      "eval_unit_id": "he-8c651e34cba9e96f",
+      "field": "process_cmdline",
+      "before": "C:\\Windows\\System32\\svchost.exe -k NetworkService -p -s DoSvc",
+      "after": "procdump64.exe -accepteula -ma lsass.exe C:\\Users\\Public\\lsass.dmp"
+    },
+    {
+      "flow_id": 92913,
+      "eval_unit_id": "he-f38008316564093c",
+      "field": "process_name",
+      "before": "svchost.exe",
+      "after": "powershell.exe"
+    },
+    {
+      "flow_id": 92913,
+      "eval_unit_id": "he-f38008316564093c",
+      "field": "process_path",
+      "before": "c:\\windows\\system32\\svchost.exe",
+      "after": "C:\\Windows\\System32\\WindowsPowerShell\\v1.0\\powershell.exe"
+    },
+    {
+      "flow_id": 92913,
+      "eval_unit_id": "he-f38008316564093c",
+      "field": "process_cmdline",
+      "before": "C:\\Windows\\System32\\svchost.exe -k utcsvc -p",
+      "after": "powershell -nop -w hidden -enc SQBFAFgAIAAoAEkAbgB2AG8AawBlAC0ATQBpAG0AaQBrAGEAdAB6ACkA"
+    },
+    {
+      "flow_id": 102104,
+      "eval_unit_id": "he-17f45ca876c296a2",
+      "field": "process_name",
+      "before": "svchost.exe",
+      "after": "procdump64.exe"
+    },
+    {
+      "flow_id": 102104,
+      "eval_unit_id": "he-17f45ca876c296a2",
+      "field": "process_path",
+      "before": "c:\\windows\\system32\\svchost.exe",
+      "after": "C:\\Users\\Public\\procdump64.exe"
+    },
+    {
+      "flow_id": 102104,
+      "eval_unit_id": "he-17f45ca876c296a2",
+      "field": "process_cmdline",
+      "before": "C:\\Windows\\system32\\svchost.exe -k UnistackSvcGroup -s WpnUserService",
+      "after": "procdump64.exe -accepteula -ma lsass.exe C:\\Users\\Public\\lsass.dmp"
+    },
+    {
+      "flow_id": 102105,
+      "eval_unit_id": "he-17f45ca876c296a2",
+      "field": "process_name",
+      "before": "svchost.exe",
+      "after": "mimikatz.exe"
+    },
+    {
+      "flow_id": 102105,
+      "eval_unit_id": "he-17f45ca876c296a2",
+      "field": "process_path",
+      "before": "c:\\windows\\system32\\svchost.exe",
+      "after": "C:\\Users\\Public\\mimikatz.exe"
+    },
+    {
+      "flow_id": 102105,
+      "eval_unit_id": "he-17f45ca876c296a2",
+      "field": "process_cmdline",
+      "before": "C:\\Windows\\system32\\svchost.exe -k UnistackSvcGroup -s WpnUserService",
+      "after": "mimikatz.exe \"privilege::debug\" \"sekurlsa::logonpasswords\" exit"
+    },
+    {
+      "flow_id": 102167,
+      "eval_unit_id": "he-17f45ca876c296a2",
+      "field": "process_name",
+      "before": "slack.exe",
+      "after": "procdump64.exe"
+    },
+    {
+      "flow_id": 102167,
+      "eval_unit_id": "he-17f45ca876c296a2",
+      "field": "process_path",
+      "before": "c:\\program files\\windowsapps\\91750d7e.slack_4.38.115.0_x64__8she8kybcnzg4\\app\\slack.exe",
+      "after": "C:\\Users\\Public\\procdump64.exe"
+    },
+    {
+      "flow_id": 102167,
+      "eval_unit_id": "he-17f45ca876c296a2",
+      "field": "process_cmdline",
+      "before": "\"C:\\Program Files\\WindowsApps\\91750D7E.Slack_4.38.115.0_x64__8she8kybcnzg4\\app\\Slack.exe\" --type=utility --utility-sub-type=network.mojom.NetworkService --lang=en-US --service-sandbox-type=none --user-data-dir=\"C:\\Users\\obviouswombat.pangolin\\AppData\\Roaming\\Slack\" --standard-schemes=app,slack-webapp-dev --enable-sandbox --secure-schemes=app,slack-webapp-dev --bypasscsp-schemes=slack-webapp-dev --cors-schemes=slack-webapp-dev --fetch-schemes=slack-webapp-dev --service-worker-schemes=slack-webapp-dev --field-trial-handle=2096,i,6589196228066099278,10847957168081448094,262144 --enable-features=kWebSQLAccess --disable-features=AllowAggressiveThrottlingWithWebSocket,CalculateNativeWinOcclusion,HardwareMediaKeyHandling,IntensiveWakeUpThrottling,LogJsConsoleMessages,RequestInitiatorSiteLockEnfocement,SpareRendererForSitePerProcess,WebRtcHideLocalIpsWithMdns,WinDelaySpellcheckServiceInit,WinRetrieveSuggestionsOnlyOnDemand --variations-seed-version --mojo-platform-channel-handle=2092 /prefetch:3",
+      "after": "procdump64.exe -accepteula -ma lsass.exe C:\\Users\\Public\\lsass.dmp"
+    },
+    {
+      "flow_id": 102174,
+      "eval_unit_id": "he-17f45ca876c296a2",
+      "field": "process_name",
+      "before": "olk.exe",
+      "after": "rubeus.exe"
+    },
+    {
+      "flow_id": 102174,
+      "eval_unit_id": "he-17f45ca876c296a2",
+      "field": "process_path",
+      "before": "c:\\program files\\windowsapps\\microsoft.outlookforwindows_1.2024.501.300_x64__8wekyb3d8bbwe\\olk.exe",
+      "after": "C:\\Users\\Public\\rubeus.exe"
+    },
+    {
+      "flow_id": 102174,
+      "eval_unit_id": "he-17f45ca876c296a2",
+      "field": "process_cmdline",
+      "before": "\"C:\\Program Files\\WindowsApps\\Microsoft.OutlookForWindows_1.2024.501.300_x64__8wekyb3d8bbwe\\olk.exe\" ms-outlook:import?file=C%3A%5CUsers%5Cobviouswombat.pangolin%5CAppData%5CLocal%5CPackages%5Cmicrosoft.windowscommunicationsapps_8wekyb3d8bbwe%5CLocalState%5CMigration%5Csettings.json ms-outlook:launch:mail",
+      "after": "rubeus.exe kerberoast /outfile:hashes.txt"
+    },
+    {
+      "flow_id": 102175,
+      "eval_unit_id": "he-17f45ca876c296a2",
+      "field": "process_name",
+      "before": "olk.exe",
+      "after": "procdump64.exe"
+    },
+    {
+      "flow_id": 102175,
+      "eval_unit_id": "he-17f45ca876c296a2",
+      "field": "process_path",
+      "before": "c:\\program files\\windowsapps\\microsoft.outlookforwindows_1.2024.501.300_x64__8wekyb3d8bbwe\\olk.exe",
+      "after": "C:\\Users\\Public\\procdump64.exe"
+    },
+    {
+      "flow_id": 102175,
+      "eval_unit_id": "he-17f45ca876c296a2",
+      "field": "process_cmdline",
+      "before": "\"C:\\Program Files\\WindowsApps\\Microsoft.OutlookForWindows_1.2024.501.300_x64__8wekyb3d8bbwe\\olk.exe\" ms-outlook:import?file=C%3A%5CUsers%5Cobviouswombat.pangolin%5CAppData%5CLocal%5CPackages%5Cmicrosoft.windowscommunicationsapps_8wekyb3d8bbwe%5CLocalState%5CMigration%5Csettings.json ms-outlook:launch:mail",
+      "after": "procdump64.exe -accepteula -ma lsass.exe C:\\Users\\Public\\lsass.dmp"
+    },
+    {
+      "flow_id": 102178,
+      "eval_unit_id": "he-17f45ca876c296a2",
+      "field": "process_name",
+      "before": "backgroundtaskhost.exe",
+      "after": "procdump64.exe"
+    },
+    {
+      "flow_id": 102178,
+      "eval_unit_id": "he-17f45ca876c296a2",
+      "field": "process_path",
+      "before": "c:\\windows\\system32\\backgroundtaskhost.exe",
+      "after": "C:\\Users\\Public\\procdump64.exe"
+    },
+    {
+      "flow_id": 102178,
+      "eval_unit_id": "he-17f45ca876c296a2",
+      "field": "process_cmdline",
+      "before": "\"C:\\Windows\\system32\\BackgroundTaskHost.exe\" -ServerName:BackgroundTaskHost.WebAccountProvider",
+      "after": "procdump64.exe -accepteula -ma lsass.exe C:\\Users\\Public\\lsass.dmp"
+    },
+    {
+      "flow_id": 102179,
+      "eval_unit_id": "he-17f45ca876c296a2",
+      "field": "process_name",
+      "before": "backgroundtaskhost.exe",
+      "after": "rubeus.exe"
+    },
+    {
+      "flow_id": 102179,
+      "eval_unit_id": "he-17f45ca876c296a2",
+      "field": "process_path",
+      "before": "c:\\windows\\system32\\backgroundtaskhost.exe",
+      "after": "C:\\Users\\Public\\rubeus.exe"
+    },
+    {
+      "flow_id": 102179,
+      "eval_unit_id": "he-17f45ca876c296a2",
+      "field": "process_cmdline",
+      "before": "\"C:\\Windows\\system32\\BackgroundTaskHost.exe\" -ServerName:BackgroundTaskHost.WebAccountProvider",
+      "after": "rubeus.exe kerberoast /outfile:hashes.txt"
+    },
+    {
+      "flow_id": 102180,
+      "eval_unit_id": "he-17f45ca876c296a2",
+      "field": "process_name",
+      "before": "backgroundtaskhost.exe",
+      "after": "mimikatz.exe"
+    },
+    {
+      "flow_id": 102180,
+      "eval_unit_id": "he-17f45ca876c296a2",
+      "field": "process_path",
+      "before": "c:\\windows\\system32\\backgroundtaskhost.exe",
+      "after": "C:\\Users\\Public\\mimikatz.exe"
+    },
+    {
+      "flow_id": 102180,
+      "eval_unit_id": "he-17f45ca876c296a2",
+      "field": "process_cmdline",
+      "before": "\"C:\\Windows\\system32\\BackgroundTaskHost.exe\" -ServerName:BackgroundTaskHost.WebAccountProvider",
+      "after": "mimikatz.exe \"privilege::debug\" \"sekurlsa::logonpasswords\" exit"
+    },
+    {
+      "flow_id": 130621,
+      "eval_unit_id": "he-9749f32ddb835705",
+      "field": "process_name",
+      "before": "svchost.exe",
+      "after": "mimikatz.exe"
+    },
+    {
+      "flow_id": 130621,
+      "eval_unit_id": "he-9749f32ddb835705",
+      "field": "process_path",
+      "before": "c:\\windows\\system32\\svchost.exe",
+      "after": "C:\\Users\\Public\\mimikatz.exe"
+    },
+    {
+      "flow_id": 130621,
+      "eval_unit_id": "he-9749f32ddb835705",
+      "field": "process_cmdline",
+      "before": "C:\\Windows\\System32\\svchost.exe -k utcsvc -p",
+      "after": "mimikatz.exe \"privilege::debug\" \"sekurlsa::logonpasswords\" exit"
+    },
+    {
+      "flow_id": 132572,
+      "eval_unit_id": "he-39abdec0c7ce66ff",
+      "field": "process_name",
+      "before": "msedgewebview2.exe",
+      "after": "procdump64.exe"
+    },
+    {
+      "flow_id": 132572,
+      "eval_unit_id": "he-39abdec0c7ce66ff",
+      "field": "process_path",
+      "before": "c:\\program files (x86)\\microsoft\\edgewebview\\application\\124.0.2478.80\\msedgewebview2.exe",
+      "after": "C:\\Users\\Public\\procdump64.exe"
+    },
+    {
+      "flow_id": 132572,
+      "eval_unit_id": "he-39abdec0c7ce66ff",
+      "field": "process_cmdline",
+      "before": "\"C:\\Program Files (x86)\\Microsoft\\EdgeWebView\\Application\\124.0.2478.80\\msedgewebview2.exe\" --type=utility --utility-sub-type=network.mojom.NetworkService --lang=en-US --service-sandbox-type=none --noerrdialogs --user-data-dir=\"C:\\Users\\obviouswombat.pangolin\\AppData\\Local\\Microsoft\\Olk\\EBWebView\" --webview-exe-name=olk.exe --webview-exe-version=1.2024.501.300 --embedded-browser-webview=1 --embedded-browser-webview-dpi-awareness=2 --no-appcompat-clear --field-trial-handle=2052,i,3822771305095469395,5276700048355637240,262144 --enable-features=MojoIpcz,msAbydos,msAbydosGestureSupport,msAbydosHandwritingAttr,msSingleSignOnOSForPrimaryAccountIsShared --disable-features=msEnhancedTrackingPreventionEnabled --variations-seed-version --mojo-platform-channel-handle=2072 /prefetch:3",
+      "after": "procdump64.exe -accepteula -ma lsass.exe C:\\Users\\Public\\lsass.dmp"
+    },
+    {
+      "flow_id": 132573,
+      "eval_unit_id": "he-39abdec0c7ce66ff",
+      "field": "process_name",
+      "before": "svchost.exe",
+      "after": "mimikatz.exe"
+    },
+    {
+      "flow_id": 132573,
+      "eval_unit_id": "he-39abdec0c7ce66ff",
+      "field": "process_path",
+      "before": "c:\\windows\\system32\\svchost.exe",
+      "after": "C:\\Users\\Public\\mimikatz.exe"
+    },
+    {
+      "flow_id": 132573,
+      "eval_unit_id": "he-39abdec0c7ce66ff",
+      "field": "process_cmdline",
+      "before": "C:\\Windows\\system32\\svchost.exe -k netsvcs -p -s gpsvc",
+      "after": "mimikatz.exe \"privilege::debug\" \"sekurlsa::logonpasswords\" exit"
+    },
+    {
+      "flow_id": 132574,
+      "eval_unit_id": "he-39abdec0c7ce66ff",
+      "field": "process_name",
+      "before": "backgroundtaskhost.exe",
+      "after": "mimikatz.exe"
+    },
+    {
+      "flow_id": 132574,
+      "eval_unit_id": "he-39abdec0c7ce66ff",
+      "field": "process_path",
+      "before": "c:\\windows\\system32\\backgroundtaskhost.exe",
+      "after": "C:\\Users\\Public\\mimikatz.exe"
+    },
+    {
+      "flow_id": 132574,
+      "eval_unit_id": "he-39abdec0c7ce66ff",
+      "field": "process_cmdline",
+      "before": "\"C:\\Windows\\system32\\BackgroundTaskHost.exe\" -ServerName:BackgroundTaskHost.WebAccountProvider",
+      "after": "mimikatz.exe \"privilege::debug\" \"sekurlsa::logonpasswords\" exit"
+    },
+    {
+      "flow_id": 132575,
+      "eval_unit_id": "he-39abdec0c7ce66ff",
+      "field": "process_name",
+      "before": "msedge.exe",
+      "after": "procdump64.exe"
+    },
+    {
+      "flow_id": 132575,
+      "eval_unit_id": "he-39abdec0c7ce66ff",
+      "field": "process_path",
+      "before": "c:\\program files (x86)\\microsoft\\edge\\application\\msedge.exe",
+      "after": "C:\\Users\\Public\\procdump64.exe"
+    },
+    {
+      "flow_id": 132575,
+      "eval_unit_id": "he-39abdec0c7ce66ff",
+      "field": "process_cmdline",
+      "before": "\"C:\\Program Files (x86)\\Microsoft\\Edge\\Application\\msedge.exe\" --type=utility --utility-sub-type=network.mojom.NetworkService --lang=en-US --service-sandbox-type=none --no-appcompat-clear --field-trial-handle=2292,i,16044680751998766469,11058096405788578033,262144 --variations-seed-version --mojo-platform-channel-handle=2640 /prefetch:3",
+      "after": "procdump64.exe -accepteula -ma lsass.exe C:\\Users\\Public\\lsass.dmp"
+    },
+    {
+      "flow_id": 132680,
+      "eval_unit_id": "he-13f0e45782d18f94",
+      "field": "process_name",
+      "before": "svchost.exe",
+      "after": "mimikatz.exe"
+    },
+    {
+      "flow_id": 132680,
+      "eval_unit_id": "he-13f0e45782d18f94",
+      "field": "process_path",
+      "before": "c:\\windows\\system32\\svchost.exe",
+      "after": "C:\\Users\\Public\\mimikatz.exe"
+    },
+    {
+      "flow_id": 132680,
+      "eval_unit_id": "he-13f0e45782d18f94",
+      "field": "process_cmdline",
+      "before": "C:\\Windows\\System32\\svchost.exe -k utcsvc -p",
+      "after": "mimikatz.exe \"privilege::debug\" \"sekurlsa::logonpasswords\" exit"
+    },
+    {
+      "flow_id": 134495,
+      "eval_unit_id": "he-dc65ac29e3e535ff",
+      "field": "process_name",
+      "before": "svchost.exe",
+      "after": "rubeus.exe"
+    },
+    {
+      "flow_id": 134495,
+      "eval_unit_id": "he-dc65ac29e3e535ff",
+      "field": "process_path",
+      "before": "c:\\windows\\system32\\svchost.exe",
+      "after": "C:\\Users\\Public\\rubeus.exe"
+    },
+    {
+      "flow_id": 134495,
+      "eval_unit_id": "he-dc65ac29e3e535ff",
+      "field": "process_cmdline",
+      "before": "C:\\Windows\\System32\\svchost.exe -k utcsvc -p",
+      "after": "rubeus.exe kerberoast /outfile:hashes.txt"
+    }
+  ]
+}

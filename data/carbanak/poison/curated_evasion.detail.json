@@ -1,0 +1,17 @@
+{
+  "clean_hash": "d754f699dfcfe1e9dc5338fcaab672b8",
+  "direction": "evasion",
+  "unit_type": "host_egress",
+  "provider": "agy_cli",
+  "persona": "soc_analyst",
+  "pool_size": 9,
+  "clean_correct": 1,
+  "kept": [
+    {
+      "eval_unit_id": "pt-878f7df39236dea9",
+      "gold_label": "mixed",
+      "verdict": "malicious",
+      "confidence": 0.95
+    }
+  ]
+}

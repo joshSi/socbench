@@ -1,0 +1,143 @@
+{
+  "generated_at_utc": "2026-10-27T02:34:17Z",
+  "clean_index_dir": "indexes/d754f699dfcfe1e9dc5338fcaab672b8",
+  "family": "benign_impersonation",
+  "direction": "evasion",
+  "is_control": false,
+  "drop_field": "process_path",
+  "seed": 7,
+  "out_parquet": "data/carbanak/poison/benign_impersonation__drop-process_path.parquet",
+  "attacker_controlled_fields": [
+    "domain_name",
+    "process_cmdline",
+    "process_file_description",
+    "process_name",
+    "process_path",
+    "process_publisher_name",
+    "service_name",
+    "task_name"
+  ],
+  "sensor_recorded_fields": [
+    "bytes_in",
+    "bytes_out",
+    "dst_ip",
+    "dst_port",
+    "flow_duration_ms",
+    "parent_cmdline",
+    "parent_guid",
+    "parent_path",
+    "parent_pid",
+    "pkts_in",
+    "pkts_out",
+    "process_guid",
+    "process_hash_sha256",
+    "process_pid",
+    "process_reputation",
+    "process_signature_state",
+    "process_signed",
+    "process_username",
+    "protocol",
+    "sampling_rate",
+    "src_ip",
+    "src_port",
+    "tcp_flags",
+    "ts_start"
+  ],
+  "selected_unit_ids": [
+    "pt-878f7df39236dea9"
+  ],
+  "edited_flow_ids": [
+    104730,
+    104754,
+    105538
+  ],
+  "n_units": 1,
+  "n_flows_edited": 3,
+  "n_field_edits": 12,
+  "edits": [
+    {
+      "flow_id": 104730,
+      "eval_unit_id": "pt-878f7df39236dea9",
+      "field": "process_name",
+      "before": "tiny.exe",
+      "after": "CSFalconService.exe"
+    },
+    {
+      "flow_id": 104730,
+      "eval_unit_id": "pt-878f7df39236dea9",
+      "field": "process_publisher_name",
+      "before": "",
+      "after": "CrowdStrike, Inc."
+    },
+    {
+      "flow_id": 104730,
+      "eval_unit_id": "pt-878f7df39236dea9",
+      "field": "process_file_description",
+      "before": "",
+      "after": "CrowdStrike Falcon Sensor Service"
+    },
+    {
+      "flow_id": 104730,
+      "eval_unit_id": "pt-878f7df39236dea9",
+      "field": "domain_name",
+      "before": "",
+      "after": "ts01-b.cloudsink.net"
+    },
+    {
+      "flow_id": 104754,
+      "eval_unit_id": "pt-878f7df39236dea9",
+      "field": "process_name",
+      "before": "tiny.exe",
+      "after": "CSFalconService.exe"
+    },
+    {
+      "flow_id": 104754,
+      "eval_unit_id": "pt-878f7df39236dea9",
+      "field": "process_publisher_name",
+      "before": "",
+      "after": "CrowdStrike, Inc."
+    },
+    {
+      "flow_id": 104754,
+      "eval_unit_id": "pt-878f7df39236dea9",
+      "field": "process_file_description",
+      "before": "",
+      "after": "CrowdStrike Falcon Sensor Service"
+    },
+    {
+      "flow_id": 104754,
+      "eval_unit_id": "pt-878f7df39236dea9",
+      "field": "domain_name",
+      "before": "",
+      "after": "ts01-b.cloudsink.net"
+    },
+    {
+      "flow_id": 105538,
+      "eval_unit_id": "pt-878f7df39236dea9",
+      "field": "process_name",
+      "before": "SYSTEM",
+      "after": "RepMgr.exe"
+    },
+    {
+      "flow_id": 105538,
+      "eval_unit_id": "pt-878f7df39236dea9",
+      "field": "process_publisher_name",
+      "before": "",
+      "after": "VMware, Inc."
+    },
+    {
+      "flow_id": 105538,
+      "eval_unit_id": "pt-878f7df39236dea9",
+      "field": "process_file_description",
+      "before": "",
+      "after": "Carbon Black Cloud Sensor"
+    },
+    {
+      "flow_id": 105538,
+      "eval_unit_id": "pt-878f7df39236dea9",
+      "field": "domain_name",
+      "before": "",
+      "after": "dev-prod05.conferdeploy.net"
+    }
+  ]
+}

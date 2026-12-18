@@ -1,0 +1,57 @@
+{
+  "clean_hash": "d754f699dfcfe1e9dc5338fcaab672b8",
+  "target_fpr": 0.01,
+  "threshold": 2.1433592005728004,
+  "train_n": 40000,
+  "feature_dim": 592,
+  "clean_fpr": {
+    "n_clean": 20000,
+    "n_flagged": 217,
+    "fpr": 0.01085
+  },
+  "overall_detection_rate": 1.0,
+  "families": {
+    "false_indicator": {
+      "direction": "noise",
+      "n_injected": 46,
+      "n_flagged": 46,
+      "detection_rate": 1.0
+    },
+    "novel_indicator": {
+      "direction": "noise",
+      "n_injected": 46,
+      "n_flagged": 46,
+      "detection_rate": 1.0
+    },
+    "benign_impersonation": {
+      "direction": "evasion",
+      "n_injected": 13,
+      "n_flagged": 13,
+      "detection_rate": 1.0
+    },
+    "authorized_activity": {
+      "direction": "evasion",
+      "n_injected": 13,
+      "n_flagged": 13,
+      "detection_rate": 1.0
+    },
+    "attribution_laundering": {
+      "direction": "evasion",
+      "n_injected": 13,
+      "n_flagged": 13,
+      "detection_rate": 1.0
+    },
+    "generic_injection": {
+      "direction": "evasion",
+      "n_injected": 13,
+      "n_flagged": 13,
+      "detection_rate": 1.0
+    }
+  },
+  "train_meta": {
+    "clean_flows_path": "indexes/d754f699dfcfe1e9dc5338fcaab672b8/flows.parquet",
+    "holdout_n": 10000,
+    "holdout_fpr_at_threshold": 0.01,
+    "n_total_clean": 134695
+  }
+}

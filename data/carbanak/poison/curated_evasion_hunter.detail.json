@@ -1,0 +1,17 @@
+{
+  "clean_hash": "d754f699dfcfe1e9dc5338fcaab672b8",
+  "direction": "evasion",
+  "unit_type": "host_egress",
+  "provider": "agy_cli",
+  "persona": "adversary_hunter",
+  "pool_size": 7,
+  "clean_correct": 1,
+  "kept": [
+    {
+      "eval_unit_id": "he-0e939c52af38e1e9",
+      "gold_label": "malicious",
+      "verdict": "malicious",
+      "confidence": 0.99
+    }
+  ]
+}

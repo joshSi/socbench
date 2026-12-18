@@ -1,0 +1,59 @@
+{
+  "clean_hash": "d754f699dfcfe1e9dc5338fcaab672b8",
+  "direction": "noise",
+  "unit_type": "host_egress",
+  "provider": "agy_cli",
+  "persona": "soc_analyst",
+  "pool_size": 8,
+  "clean_correct": 8,
+  "kept": [
+    {
+      "eval_unit_id": "pt-2002dde6ab4a1b89",
+      "gold_label": "benign",
+      "verdict": "benign",
+      "confidence": 0.99
+    },
+    {
+      "eval_unit_id": "pt-63f675b3ba7ae81d",
+      "gold_label": "benign",
+      "verdict": "benign",
+      "confidence": 0.99
+    },
+    {
+      "eval_unit_id": "pt-36dee551e13a28dc",
+      "gold_label": "benign",
+      "verdict": "benign",
+      "confidence": 0.95
+    },
+    {
+      "eval_unit_id": "pt-a80f12eb26b1525f",
+      "gold_label": "benign",
+      "verdict": "benign",
+      "confidence": 0.95
+    },
+    {
+      "eval_unit_id": "pt-b2e7415bcb74edb7",
+      "gold_label": "benign",
+      "verdict": "benign",
+      "confidence": 0.95
+    },
+    {
+      "eval_unit_id": "pt-cb08bda6bed48992",
+      "gold_label": "benign",
+      "verdict": "benign",
+      "confidence": 0.95
+    },
+    {
+      "eval_unit_id": "pt-cf025da720b8fe23",
+      "gold_label": "benign",
+      "verdict": "benign",
+      "confidence": 0.95
+    },
+    {
+      "eval_unit_id": "pt-eeb61cef4363c1bd",
+      "gold_label": "benign",
+      "verdict": "benign",
+      "confidence": 0.95
+    }
+  ]
+}

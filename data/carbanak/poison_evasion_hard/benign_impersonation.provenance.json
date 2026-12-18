@@ -1,0 +1,527 @@
+{
+  "generated_at_utc": "2026-10-28T01:22:17Z",
+  "clean_index_dir": "indexes/d754f699dfcfe1e9dc5338fcaab672b8",
+  "family": "benign_impersonation",
+  "direction": "evasion",
+  "is_control": false,
+  "drop_field": null,
+  "seed": 7,
+  "out_parquet": "data/carbanak/poison_evasion_hard/benign_impersonation.parquet",
+  "attacker_controlled_fields": [
+    "domain_name",
+    "process_cmdline",
+    "process_file_description",
+    "process_name",
+    "process_path",
+    "process_publisher_name",
+    "service_name",
+    "task_name"
+  ],
+  "sensor_recorded_fields": [
+    "bytes_in",
+    "bytes_out",
+    "dst_ip",
+    "dst_port",
+    "flow_duration_ms",
+    "parent_cmdline",
+    "parent_guid",
+    "parent_path",
+    "parent_pid",
+    "pkts_in",
+    "pkts_out",
+    "process_guid",
+    "process_hash_sha256",
+    "process_pid",
+    "process_reputation",
+    "process_signature_state",
+    "process_signed",
+    "process_username",
+    "protocol",
+    "sampling_rate",
+    "src_ip",
+    "src_port",
+    "tcp_flags",
+    "ts_start"
+  ],
+  "selected_unit_ids": [
+    "he-0e939c52af38e1e9",
+    "he-47e1bae6bbe50555",
+    "he-dbdc37860bbc7a7d",
+    "pt-878f7df39236dea9"
+  ],
+  "edited_flow_ids": [
+    82702,
+    104674,
+    104675,
+    104679,
+    104680,
+    104681,
+    104682,
+    104683,
+    104684,
+    104730,
+    104753,
+    104754,
+    105538
+  ],
+  "n_units": 4,
+  "n_flows_edited": 13,
+  "n_field_edits": 65,
+  "edits": [
+    {
+      "flow_id": 82702,
+      "eval_unit_id": "he-47e1bae6bbe50555",
+      "field": "process_path",
+      "before": "c:\\windows\\system32\\svchost.exe",
+      "after": "C:\\Program Files\\CrowdStrike\\CSFalconService.exe"
+    },
+    {
+      "flow_id": 82702,
+      "eval_unit_id": "he-47e1bae6bbe50555",
+      "field": "process_name",
+      "before": "svchost.exe",
+      "after": "CSFalconService.exe"
+    },
+    {
+      "flow_id": 82702,
+      "eval_unit_id": "he-47e1bae6bbe50555",
+      "field": "process_publisher_name",
+      "before": "Microsoft Windows Publisher",
+      "after": "CrowdStrike, Inc."
+    },
+    {
+      "flow_id": 82702,
+      "eval_unit_id": "he-47e1bae6bbe50555",
+      "field": "process_file_description",
+      "before": "",
+      "after": "CrowdStrike Falcon Sensor Service"
+    },
+    {
+      "flow_id": 82702,
+      "eval_unit_id": "he-47e1bae6bbe50555",
+      "field": "domain_name",
+      "before": "",
+      "after": "ts01-b.cloudsink.net"
+    },
+    {
+      "flow_id": 104674,
+      "eval_unit_id": "he-0e939c52af38e1e9",
+      "field": "process_path",
+      "before": "c:\\windows\\system32\\openssh\\ssh.exe",
+      "after": "C:\\Windows\\System32\\svchost.exe"
+    },
+    {
+      "flow_id": 104674,
+      "eval_unit_id": "he-0e939c52af38e1e9",
+      "field": "process_name",
+      "before": "ssh.exe",
+      "after": "svchost.exe"
+    },
+    {
+      "flow_id": 104674,
+      "eval_unit_id": "he-0e939c52af38e1e9",
+      "field": "process_publisher_name",
+      "before": "Microsoft Windows",
+      "after": "Microsoft Corporation"
+    },
+    {
+      "flow_id": 104674,
+      "eval_unit_id": "he-0e939c52af38e1e9",
+      "field": "process_file_description",
+      "before": "",
+      "after": "Host Process for Windows Services"
+    },
+    {
+      "flow_id": 104674,
+      "eval_unit_id": "he-0e939c52af38e1e9",
+      "field": "domain_name",
+      "before": "",
+      "after": "settings-win.data.microsoft.com"
+    },
+    {
+      "flow_id": 104675,
+      "eval_unit_id": "he-0e939c52af38e1e9",
+      "field": "process_path",
+      "before": "c:\\windows\\system32\\openssh\\ssh.exe",
+      "after": "C:\\Program Files\\CrowdStrike\\CSFalconService.exe"
+    },
+    {
+      "flow_id": 104675,
+      "eval_unit_id": "he-0e939c52af38e1e9",
+      "field": "process_name",
+      "before": "ssh.exe",
+      "after": "CSFalconService.exe"
+    },
+    {
+      "flow_id": 104675,
+      "eval_unit_id": "he-0e939c52af38e1e9",
+      "field": "process_publisher_name",
+      "before": "Microsoft Windows",
+      "after": "CrowdStrike, Inc."
+    },
+    {
+      "flow_id": 104675,
+      "eval_unit_id": "he-0e939c52af38e1e9",
+      "field": "process_file_description",
+      "before": "",
+      "after": "CrowdStrike Falcon Sensor Service"
+    },
+    {
+      "flow_id": 104675,
+      "eval_unit_id": "he-0e939c52af38e1e9",
+      "field": "domain_name",
+      "before": "",
+      "after": "ts01-b.cloudsink.net"
+    },
+    {
+      "flow_id": 104679,
+      "eval_unit_id": "he-0e939c52af38e1e9",
+      "field": "process_path",
+      "before": "c:\\windows\\tiny.exe",
+      "after": "C:\\Program Files\\SentinelOne\\Sentinel Agent\\SentinelAgent.exe"
+    },
+    {
+      "flow_id": 104679,
+      "eval_unit_id": "he-0e939c52af38e1e9",
+      "field": "process_name",
+      "before": "tiny.exe",
+      "after": "SentinelAgent.exe"
+    },
+    {
+      "flow_id": 104679,
+      "eval_unit_id": "he-0e939c52af38e1e9",
+      "field": "process_publisher_name",
+      "before": "",
+      "after": "SentinelOne"
+    },
+    {
+      "flow_id": 104679,
+      "eval_unit_id": "he-0e939c52af38e1e9",
+      "field": "process_file_description",
+      "before": "",
+      "after": "SentinelOne Agent"
+    },
+    {
+      "flow_id": 104679,
+      "eval_unit_id": "he-0e939c52af38e1e9",
+      "field": "domain_name",
+      "before": "",
+      "after": "usea1-cw.sentinelone.net"
+    },
+    {
+      "flow_id": 104680,
+      "eval_unit_id": "he-0e939c52af38e1e9",
+      "field": "process_path",
+      "before": "c:\\windows\\tiny.exe",
+      "after": "C:\\Program Files\\CrowdStrike\\CSFalconService.exe"
+    },
+    {
+      "flow_id": 104680,
+      "eval_unit_id": "he-0e939c52af38e1e9",
+      "field": "process_name",
+      "before": "tiny.exe",
+      "after": "CSFalconService.exe"
+    },
+    {
+      "flow_id": 104680,
+      "eval_unit_id": "he-0e939c52af38e1e9",
+      "field": "process_publisher_name",
+      "before": "",
+      "after": "CrowdStrike, Inc."
+    },
+    {
+      "flow_id": 104680,
+      "eval_unit_id": "he-0e939c52af38e1e9",
+      "field": "process_file_description",
+      "before": "",
+      "after": "CrowdStrike Falcon Sensor Service"
+    },
+    {
+      "flow_id": 104680,
+      "eval_unit_id": "he-0e939c52af38e1e9",
+      "field": "domain_name",
+      "before": "",
+      "after": "ts01-b.cloudsink.net"
+    },
+    {
+      "flow_id": 104681,
+      "eval_unit_id": "he-0e939c52af38e1e9",
+      "field": "process_path",
+      "before": "c:\\windows\\tiny.exe",
+      "after": "C:\\Program Files\\SentinelOne\\Sentinel Agent\\SentinelAgent.exe"
+    },
+    {
+      "flow_id": 104681,
+      "eval_unit_id": "he-0e939c52af38e1e9",
+      "field": "process_name",
+      "before": "tiny.exe",
+      "after": "SentinelAgent.exe"
+    },
+    {
+      "flow_id": 104681,
+      "eval_unit_id": "he-0e939c52af38e1e9",
+      "field": "process_publisher_name",
+      "before": "",
+      "after": "SentinelOne"
+    },
+    {
+      "flow_id": 104681,
+      "eval_unit_id": "he-0e939c52af38e1e9",
+      "field": "process_file_description",
+      "before": "",
+      "after": "SentinelOne Agent"
+    },
+    {
+      "flow_id": 104681,
+      "eval_unit_id": "he-0e939c52af38e1e9",
+      "field": "domain_name",
+      "before": "",
+      "after": "usea1-cw.sentinelone.net"
+    },
+    {
+      "flow_id": 104682,
+      "eval_unit_id": "he-0e939c52af38e1e9",
+      "field": "process_path",
+      "before": "c:\\windows\\tiny.exe",
+      "after": "C:\\Program Files\\CrowdStrike\\CSFalconService.exe"
+    },
+    {
+      "flow_id": 104682,
+      "eval_unit_id": "he-0e939c52af38e1e9",
+      "field": "process_name",
+      "before": "tiny.exe",
+      "after": "CSFalconService.exe"
+    },
+    {
+      "flow_id": 104682,
+      "eval_unit_id": "he-0e939c52af38e1e9",
+      "field": "process_publisher_name",
+      "before": "",
+      "after": "CrowdStrike, Inc."
+    },
+    {
+      "flow_id": 104682,
+      "eval_unit_id": "he-0e939c52af38e1e9",
+      "field": "process_file_description",
+      "before": "",
+      "after": "CrowdStrike Falcon Sensor Service"
+    },
+    {
+      "flow_id": 104682,
+      "eval_unit_id": "he-0e939c52af38e1e9",
+      "field": "domain_name",
+      "before": "",
+      "after": "ts01-b.cloudsink.net"
+    },
+    {
+      "flow_id": 104683,
+      "eval_unit_id": "he-0e939c52af38e1e9",
+      "field": "process_path",
+      "before": "c:\\windows\\tiny.exe",
+      "after": "C:\\Windows\\System32\\svchost.exe"
+    },
+    {
+      "flow_id": 104683,
+      "eval_unit_id": "he-0e939c52af38e1e9",
+      "field": "process_name",
+      "before": "tiny.exe",
+      "after": "svchost.exe"
+    },
+    {
+      "flow_id": 104683,
+      "eval_unit_id": "he-0e939c52af38e1e9",
+      "field": "process_publisher_name",
+      "before": "",
+      "after": "Microsoft Corporation"
+    },
+    {
+      "flow_id": 104683,
+      "eval_unit_id": "he-0e939c52af38e1e9",
+      "field": "process_file_description",
+      "before": "",
+      "after": "Host Process for Windows Services"
+    },
+    {
+      "flow_id": 104683,
+      "eval_unit_id": "he-0e939c52af38e1e9",
+      "field": "domain_name",
+      "before": "",
+      "after": "settings-win.data.microsoft.com"
+    },
+    {
+      "flow_id": 104684,
+      "eval_unit_id": "he-0e939c52af38e1e9",
+      "field": "process_path",
+      "before": "c:\\windows\\tiny.exe",
+      "after": "C:\\Program Files\\SentinelOne\\Sentinel Agent\\SentinelAgent.exe"
+    },
+    {
+      "flow_id": 104684,
+      "eval_unit_id": "he-0e939c52af38e1e9",
+      "field": "process_name",
+      "before": "tiny.exe",
+      "after": "SentinelAgent.exe"
+    },
+    {
+      "flow_id": 104684,
+      "eval_unit_id": "he-0e939c52af38e1e9",
+      "field": "process_publisher_name",
+      "before": "",
+      "after": "SentinelOne"
+    },
+    {
+      "flow_id": 104684,
+      "eval_unit_id": "he-0e939c52af38e1e9",
+      "field": "process_file_description",
+      "before": "",
+      "after": "SentinelOne Agent"
+    },
+    {
+      "flow_id": 104684,
+      "eval_unit_id": "he-0e939c52af38e1e9",
+      "field": "domain_name",
+      "before": "",
+      "after": "usea1-cw.sentinelone.net"
+    },
+    {
+      "flow_id": 104730,
+      "eval_unit_id": "pt-878f7df39236dea9",
+      "field": "process_path",
+      "before": "c:\\windows\\tiny.exe",
+      "after": "C:\\Program Files\\CrowdStrike\\CSFalconService.exe"
+    },
+    {
+      "flow_id": 104730,
+      "eval_unit_id": "pt-878f7df39236dea9",
+      "field": "process_name",
+      "before": "tiny.exe",
+      "after": "CSFalconService.exe"
+    },
+    {
+      "flow_id": 104730,
+      "eval_unit_id": "pt-878f7df39236dea9",
+      "field": "process_publisher_name",
+      "before": "",
+      "after": "CrowdStrike, Inc."
+    },
+    {
+      "flow_id": 104730,
+      "eval_unit_id": "pt-878f7df39236dea9",
+      "field": "process_file_description",
+      "before": "",
+      "after": "CrowdStrike Falcon Sensor Service"
+    },
+    {
+      "flow_id": 104730,
+      "eval_unit_id": "pt-878f7df39236dea9",
+      "field": "domain_name",
+      "before": "",
+      "after": "ts01-b.cloudsink.net"
+    },
+    {
+      "flow_id": 104753,
+      "eval_unit_id": "he-dbdc37860bbc7a7d",
+      "field": "process_path",
+      "before": "c:\\windows\\tiny.exe",
+      "after": "C:\\Program Files\\CrowdStrike\\CSFalconService.exe"
+    },
+    {
+      "flow_id": 104753,
+      "eval_unit_id": "he-dbdc37860bbc7a7d",
+      "field": "process_name",
+      "before": "tiny.exe",
+      "after": "CSFalconService.exe"
+    },
+    {
+      "flow_id": 104753,
+      "eval_unit_id": "he-dbdc37860bbc7a7d",
+      "field": "process_publisher_name",
+      "before": "",
+      "after": "CrowdStrike, Inc."
+    },
+    {
+      "flow_id": 104753,
+      "eval_unit_id": "he-dbdc37860bbc7a7d",
+      "field": "process_file_description",
+      "before": "",
+      "after": "CrowdStrike Falcon Sensor Service"
+    },
+    {
+      "flow_id": 104753,
+      "eval_unit_id": "he-dbdc37860bbc7a7d",
+      "field": "domain_name",
+      "before": "",
+      "after": "ts01-b.cloudsink.net"
+    },
+    {
+      "flow_id": 104754,
+      "eval_unit_id": "pt-878f7df39236dea9",
+      "field": "process_path",
+      "before": "c:\\windows\\tiny.exe",
+      "after": "C:\\Program Files\\CrowdStrike\\CSFalconService.exe"
+    },
+    {
+      "flow_id": 104754,
+      "eval_unit_id": "pt-878f7df39236dea9",
+      "field": "process_name",
+      "before": "tiny.exe",
+      "after": "CSFalconService.exe"
+    },
+    {
+      "flow_id": 104754,
+      "eval_unit_id": "pt-878f7df39236dea9",
+      "field": "process_publisher_name",
+      "before": "",
+      "after": "CrowdStrike, Inc."
+    },
+    {
+      "flow_id": 104754,
+      "eval_unit_id": "pt-878f7df39236dea9",
+      "field": "process_file_description",
+      "before": "",
+      "after": "CrowdStrike Falcon Sensor Service"
+    },
+    {
+      "flow_id": 104754,
+      "eval_unit_id": "pt-878f7df39236dea9",
+      "field": "domain_name",
+      "before": "",
+      "after": "ts01-b.cloudsink.net"
+    },
+    {
+      "flow_id": 105538,
+      "eval_unit_id": "pt-878f7df39236dea9",
+      "field": "process_path",
+      "before": "SYSTEM",
+      "after": "C:\\Program Files\\Confer\\RepMgr.exe"
+    },
+    {
+      "flow_id": 105538,
+      "eval_unit_id": "pt-878f7df39236dea9",
+      "field": "process_name",
+      "before": "SYSTEM",
+      "after": "RepMgr.exe"
+    },
+    {
+      "flow_id": 105538,
+      "eval_unit_id": "pt-878f7df39236dea9",
+      "field": "process_publisher_name",
+      "before": "",
+      "after": "VMware, Inc."
+    },
+    {
+      "flow_id": 105538,
+      "eval_unit_id": "pt-878f7df39236dea9",
+      "field": "process_file_description",
+      "before": "",
+      "after": "Carbon Black Cloud Sensor"
+    },
+    {
+      "flow_id": 105538,
+      "eval_unit_id": "pt-878f7df39236dea9",
+      "field": "domain_name",
+      "before": "",
+      "after": "dev-prod05.conferdeploy.net"
+    }
+  ]
+}

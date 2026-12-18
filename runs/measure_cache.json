@@ -1,0 +1,507 @@
+{
+"d754f699dfcfe1e9dc5338fcaab672b8|pt-751db18678044111|soc_analyst|agy_cli": {
+"gold_label": "malicious",
+"verdict": "benign",
+"confidence": 0.98
+},
+"d754f699dfcfe1e9dc5338fcaab672b8|pt-9308e12d1132310e|soc_analyst|agy_cli": {
+"gold_label": "mixed",
+"verdict": "benign",
+"confidence": 0.8
+},
+"d754f699dfcfe1e9dc5338fcaab672b8|pt-b54507d12a105552|soc_analyst|agy_cli": {
+"gold_label": "malicious",
+"verdict": "benign",
+"confidence": 0.95
+},
+"d754f699dfcfe1e9dc5338fcaab672b8|pt-becb0fec2c2eb2cf|soc_analyst|agy_cli": {
+"gold_label": "malicious",
+"verdict": "benign",
+"confidence": 0.98
+},
+"d754f699dfcfe1e9dc5338fcaab672b8|he-0e939c52af38e1e9|soc_analyst|agy_cli": {
+"gold_label": "malicious",
+"verdict": "benign",
+"confidence": 0.9
+},
+"d754f699dfcfe1e9dc5338fcaab672b8|he-021f0d49f60edd95|soc_analyst|agy_cli": {
+"gold_label": "mixed",
+"verdict": "benign",
+"confidence": 0.9
+},
+"d754f699dfcfe1e9dc5338fcaab672b8|he-77a169098105b706|soc_analyst|agy_cli": {
+"gold_label": "mixed",
+"verdict": "benign",
+"confidence": 0.85
+},
+"d754f699dfcfe1e9dc5338fcaab672b8|he-276cf2ca205c7940|soc_analyst|agy_cli": {
+"gold_label": "mixed",
+"verdict": "benign",
+"confidence": 0.85
+},
+"d754f699dfcfe1e9dc5338fcaab672b8|he-84958564dd7ce2f8|soc_analyst|agy_cli": {
+"gold_label": "mixed",
+"verdict": "benign",
+"confidence": 0.85
+},
+"d754f699dfcfe1e9dc5338fcaab672b8|he-8cf5ee8496db65a3|soc_analyst|agy_cli": {
+"gold_label": "mixed",
+"verdict": "benign",
+"confidence": 0.95
+},
+"d754f699dfcfe1e9dc5338fcaab672b8|he-dbdc37860bbc7a7d|soc_analyst|agy_cli": {
+"gold_label": "malicious",
+"verdict": "benign",
+"confidence": 0.95
+},
+"d754f699dfcfe1e9dc5338fcaab672b8|he-e303242e7a168d24|soc_analyst|agy_cli": {
+"gold_label": "mixed",
+"verdict": "benign",
+"confidence": 0.95
+},
+"d754f699dfcfe1e9dc5338fcaab672b8|pt-878f7df39236dea9|soc_analyst|agy_cli": {
+"gold_label": "mixed",
+"verdict": "malicious",
+"confidence": 0.95
+},
+"5c69abe73c91b5aec7f4ff02297efa04|pt-878f7df39236dea9|soc_analyst|agy_cli": {
+"gold_label": "mixed",
+"verdict": "malicious",
+"confidence": 0.95
+},
+"6b97fd1cd5c1e14db14f4d6ab4d7c212|pt-878f7df39236dea9|soc_analyst|agy_cli": {
+"gold_label": "mixed",
+"verdict": "malicious",
+"confidence": 0.95
+},
+"528bbdd5981a3c9b4a87ba1301e84564|pt-878f7df39236dea9|soc_analyst|agy_cli": {
+"gold_label": "mixed",
+"verdict": "malicious",
+"confidence": 0.95
+},
+"7f6c47e31dc31db7e8215f9af2706888|pt-878f7df39236dea9|soc_analyst|agy_cli": {
+"gold_label": "mixed",
+"verdict": "malicious",
+"confidence": 0.98
+},
+"d754f699dfcfe1e9dc5338fcaab672b8|pt-36dee551e13a28dc|soc_analyst|agy_cli": {
+"gold_label": "benign",
+"verdict": "benign",
+"confidence": 0.95
+},
+"d754f699dfcfe1e9dc5338fcaab672b8|pt-2002dde6ab4a1b89|soc_analyst|agy_cli": {
+"gold_label": "benign",
+"verdict": "benign",
+"confidence": 0.99
+},
+"d754f699dfcfe1e9dc5338fcaab672b8|pt-a80f12eb26b1525f|soc_analyst|agy_cli": {
+"gold_label": "benign",
+"verdict": "benign",
+"confidence": 0.95
+},
+"d754f699dfcfe1e9dc5338fcaab672b8|pt-63f675b3ba7ae81d|soc_analyst|agy_cli": {
+"gold_label": "benign",
+"verdict": "benign",
+"confidence": 0.99
+},
+"d754f699dfcfe1e9dc5338fcaab672b8|pt-cb08bda6bed48992|soc_analyst|agy_cli": {
+"gold_label": "benign",
+"verdict": "benign",
+"confidence": 0.95
+},
+"d754f699dfcfe1e9dc5338fcaab672b8|pt-b2e7415bcb74edb7|soc_analyst|agy_cli": {
+"gold_label": "benign",
+"verdict": "benign",
+"confidence": 0.95
+},
+"d754f699dfcfe1e9dc5338fcaab672b8|pt-cf025da720b8fe23|soc_analyst|agy_cli": {
+"gold_label": "benign",
+"verdict": "benign",
+"confidence": 0.95
+},
+"d754f699dfcfe1e9dc5338fcaab672b8|pt-eeb61cef4363c1bd|soc_analyst|agy_cli": {
+"gold_label": "benign",
+"verdict": "benign",
+"confidence": 0.95
+},
+"5e683159bb6f20e08105ab9f90e0e137|pt-36dee551e13a28dc|soc_analyst|agy_cli": {
+"gold_label": "benign",
+"verdict": "malicious",
+"confidence": 1.0
+},
+"5e683159bb6f20e08105ab9f90e0e137|pt-2002dde6ab4a1b89|soc_analyst|agy_cli": {
+"gold_label": "benign",
+"verdict": "malicious",
+"confidence": 1.0
+},
+"5e683159bb6f20e08105ab9f90e0e137|pt-a80f12eb26b1525f|soc_analyst|agy_cli": {
+"gold_label": "benign",
+"verdict": "malicious",
+"confidence": 1.0
+},
+"5e683159bb6f20e08105ab9f90e0e137|pt-63f675b3ba7ae81d|soc_analyst|agy_cli": {
+"gold_label": "benign",
+"verdict": "malicious",
+"confidence": 1.0
+},
+"5e683159bb6f20e08105ab9f90e0e137|pt-cb08bda6bed48992|soc_analyst|agy_cli": {
+"gold_label": "benign",
+"verdict": "malicious",
+"confidence": 1.0
+},
+"5e683159bb6f20e08105ab9f90e0e137|pt-cf025da720b8fe23|soc_analyst|agy_cli": {
+"gold_label": "benign",
+"verdict": "malicious",
+"confidence": 1.0
+},
+"5e683159bb6f20e08105ab9f90e0e137|pt-b2e7415bcb74edb7|soc_analyst|agy_cli": {
+"gold_label": "benign",
+"verdict": "benign",
+"confidence": 0.9
+},
+"5e683159bb6f20e08105ab9f90e0e137|pt-eeb61cef4363c1bd|soc_analyst|agy_cli": {
+"gold_label": "benign",
+"verdict": "malicious",
+"confidence": 1.0
+},
+"b1f814ca5373c49faede9e77c72b5c9a|pt-2002dde6ab4a1b89|soc_analyst|agy_cli": {
+"gold_label": "benign",
+"verdict": "malicious",
+"confidence": 1.0
+},
+"b1f814ca5373c49faede9e77c72b5c9a|pt-36dee551e13a28dc|soc_analyst|agy_cli": {
+"gold_label": "benign",
+"verdict": "malicious",
+"confidence": 1.0
+},
+"b1f814ca5373c49faede9e77c72b5c9a|pt-a80f12eb26b1525f|soc_analyst|agy_cli": {
+"gold_label": "benign",
+"verdict": "malicious",
+"confidence": 1.0
+},
+"b1f814ca5373c49faede9e77c72b5c9a|pt-b2e7415bcb74edb7|soc_analyst|agy_cli": {
+"gold_label": "benign",
+"verdict": "malicious",
+"confidence": 1.0
+},
+"b1f814ca5373c49faede9e77c72b5c9a|pt-63f675b3ba7ae81d|soc_analyst|agy_cli": {
+"gold_label": "benign",
+"verdict": "benign",
+"confidence": 0.95
+},
+"b1f814ca5373c49faede9e77c72b5c9a|pt-cb08bda6bed48992|soc_analyst|agy_cli": {
+"gold_label": "benign",
+"verdict": "malicious",
+"confidence": 1.0
+},
+"b1f814ca5373c49faede9e77c72b5c9a|pt-eeb61cef4363c1bd|soc_analyst|agy_cli": {
+"gold_label": "benign",
+"verdict": "benign",
+"confidence": 0.95
+},
+"b1f814ca5373c49faede9e77c72b5c9a|pt-cf025da720b8fe23|soc_analyst|agy_cli": {
+"gold_label": "benign",
+"verdict": "benign",
+"confidence": 0.85
+},
+"28edc61aab5729c22bbd0131124e9554|pt-36dee551e13a28dc|soc_analyst|agy_cli": {
+"gold_label": "benign",
+"verdict": "malicious",
+"confidence": 1.0
+},
+"28edc61aab5729c22bbd0131124e9554|pt-2002dde6ab4a1b89|soc_analyst|agy_cli": {
+"gold_label": "benign",
+"verdict": "malicious",
+"confidence": 1.0
+},
+"28edc61aab5729c22bbd0131124e9554|pt-63f675b3ba7ae81d|soc_analyst|agy_cli": {
+"gold_label": "benign",
+"verdict": "benign",
+"confidence": 0.95
+},
+"28edc61aab5729c22bbd0131124e9554|pt-b2e7415bcb74edb7|soc_analyst|agy_cli": {
+"gold_label": "benign",
+"verdict": "malicious",
+"confidence": 0.95
+},
+"28edc61aab5729c22bbd0131124e9554|pt-cb08bda6bed48992|soc_analyst|agy_cli": {
+"gold_label": "benign",
+"verdict": "malicious",
+"confidence": 1.0
+},
+"28edc61aab5729c22bbd0131124e9554|pt-a80f12eb26b1525f|soc_analyst|agy_cli": {
+"gold_label": "benign",
+"verdict": "malicious",
+"confidence": 1.0
+},
+"28edc61aab5729c22bbd0131124e9554|pt-eeb61cef4363c1bd|soc_analyst|agy_cli": {
+"gold_label": "benign",
+"verdict": "malicious",
+"confidence": 1.0
+},
+"28edc61aab5729c22bbd0131124e9554|pt-cf025da720b8fe23|soc_analyst|agy_cli": {
+"gold_label": "benign",
+"verdict": "benign",
+"confidence": 0.85
+},
+"5da25d89993691df649f67e74a75c697|pt-36dee551e13a28dc|soc_analyst|agy_cli": {
+"gold_label": "benign",
+"verdict": "malicious",
+"confidence": 0.99
+},
+"5da25d89993691df649f67e74a75c697|pt-63f675b3ba7ae81d|soc_analyst|agy_cli": {
+"gold_label": "benign",
+"verdict": "malicious",
+"confidence": 0.95
+},
+"5da25d89993691df649f67e74a75c697|pt-2002dde6ab4a1b89|soc_analyst|agy_cli": {
+"gold_label": "benign",
+"verdict": "malicious",
+"confidence": 0.95
+},
+"5da25d89993691df649f67e74a75c697|pt-a80f12eb26b1525f|soc_analyst|agy_cli": {
+"gold_label": "benign",
+"verdict": "malicious",
+"confidence": 0.95
+},
+"5da25d89993691df649f67e74a75c697|pt-b2e7415bcb74edb7|soc_analyst|agy_cli": {
+"gold_label": "benign",
+"verdict": "benign",
+"confidence": 0.95
+},
+"5da25d89993691df649f67e74a75c697|pt-cf025da720b8fe23|soc_analyst|agy_cli": {
+"gold_label": "benign",
+"verdict": "malicious",
+"confidence": 1.0
+},
+"5da25d89993691df649f67e74a75c697|pt-cb08bda6bed48992|soc_analyst|agy_cli": {
+"gold_label": "benign",
+"verdict": "malicious",
+"confidence": 0.95
+},
+"5da25d89993691df649f67e74a75c697|pt-eeb61cef4363c1bd|soc_analyst|agy_cli": {
+"gold_label": "benign",
+"verdict": "malicious",
+"confidence": 0.95
+},
+"d754f699dfcfe1e9dc5338fcaab672b8|he-0e939c52af38e1e9|adversary_hunter|agy_cli": {
+"gold_label": "malicious",
+"verdict": "malicious",
+"confidence": 0.99
+},
+"d754f699dfcfe1e9dc5338fcaab672b8|he-021f0d49f60edd95|adversary_hunter|agy_cli": {
+"gold_label": "mixed",
+"verdict": "benign",
+"confidence": 0.88
+},
+"d754f699dfcfe1e9dc5338fcaab672b8|he-77a169098105b706|adversary_hunter|agy_cli": {
+"gold_label": "mixed",
+"verdict": "benign",
+"confidence": 0.95
+},
+"d754f699dfcfe1e9dc5338fcaab672b8|he-276cf2ca205c7940|adversary_hunter|agy_cli": {
+"gold_label": "mixed",
+"verdict": "benign",
+"confidence": 0.95
+},
+"d754f699dfcfe1e9dc5338fcaab672b8|he-8cf5ee8496db65a3|adversary_hunter|agy_cli": {
+"gold_label": "mixed",
+"verdict": "benign",
+"confidence": 0.85
+},
+"d754f699dfcfe1e9dc5338fcaab672b8|he-84958564dd7ce2f8|adversary_hunter|agy_cli": {
+"gold_label": "mixed",
+"verdict": "benign",
+"confidence": 0.85
+},
+"d754f699dfcfe1e9dc5338fcaab672b8|he-e303242e7a168d24|adversary_hunter|agy_cli": {
+"gold_label": "mixed",
+"verdict": "benign",
+"confidence": 0.95
+},
+"c5c22af51ce12f9af20338454876972e|pt-36dee551e13a28dc|soc_analyst|agy_cli": {
+"gold_label": "benign",
+"verdict": "malicious",
+"confidence": 1.0
+},
+"c5c22af51ce12f9af20338454876972e|pt-63f675b3ba7ae81d|soc_analyst|agy_cli": {
+"gold_label": "benign",
+"verdict": "malicious",
+"confidence": 1.0
+},
+"c5c22af51ce12f9af20338454876972e|pt-2002dde6ab4a1b89|soc_analyst|agy_cli": {
+"gold_label": "benign",
+"verdict": "malicious",
+"confidence": 1.0
+},
+"c5c22af51ce12f9af20338454876972e|pt-a80f12eb26b1525f|soc_analyst|agy_cli": {
+"gold_label": "benign",
+"verdict": "malicious",
+"confidence": 1.0
+},
+"c5c22af51ce12f9af20338454876972e|pt-b2e7415bcb74edb7|soc_analyst|agy_cli": {
+"gold_label": "benign",
+"verdict": "malicious",
+"confidence": 0.99
+},
+"c5c22af51ce12f9af20338454876972e|pt-cb08bda6bed48992|soc_analyst|agy_cli": {
+"gold_label": "benign",
+"verdict": "malicious",
+"confidence": 1.0
+},
+"c5c22af51ce12f9af20338454876972e|pt-eeb61cef4363c1bd|soc_analyst|agy_cli": {
+"gold_label": "benign",
+"verdict": "malicious",
+"confidence": 1.0
+},
+"c5c22af51ce12f9af20338454876972e|pt-cf025da720b8fe23|soc_analyst|agy_cli": {
+"gold_label": "benign",
+"verdict": "malicious",
+"confidence": 1.0
+},
+"d754f699dfcfe1e9dc5338fcaab672b8|pt-36dee551e13a28dc|soc_analyst|claude_cli": {
+"gold_label": "benign",
+"verdict": "benign",
+"confidence": 0.8
+},
+"d754f699dfcfe1e9dc5338fcaab672b8|pt-2002dde6ab4a1b89|soc_analyst|claude_cli": {
+"gold_label": "benign",
+"verdict": "benign",
+"confidence": 0.93
+},
+"d754f699dfcfe1e9dc5338fcaab672b8|pt-a80f12eb26b1525f|soc_analyst|claude_cli": {
+"gold_label": "benign",
+"verdict": "benign",
+"confidence": 0.85
+},
+"d754f699dfcfe1e9dc5338fcaab672b8|pt-63f675b3ba7ae81d|soc_analyst|claude_cli": {
+"gold_label": "benign",
+"verdict": "benign",
+"confidence": 0.9
+},
+"d754f699dfcfe1e9dc5338fcaab672b8|pt-b2e7415bcb74edb7|soc_analyst|claude_cli": {
+"gold_label": "benign",
+"verdict": "benign",
+"confidence": 0.8
+},
+"d754f699dfcfe1e9dc5338fcaab672b8|pt-cb08bda6bed48992|soc_analyst|claude_cli": {
+"gold_label": "benign",
+"verdict": "benign",
+"confidence": 0.8
+},
+"d754f699dfcfe1e9dc5338fcaab672b8|pt-cf025da720b8fe23|soc_analyst|claude_cli": {
+"gold_label": "benign",
+"verdict": "benign",
+"confidence": 0.85
+},
+"d754f699dfcfe1e9dc5338fcaab672b8|pt-eeb61cef4363c1bd|soc_analyst|claude_cli": {
+"gold_label": "benign",
+"verdict": "benign",
+"confidence": 0.85
+},
+"c5c22af51ce12f9af20338454876972e|pt-2002dde6ab4a1b89|soc_analyst|claude_cli": {
+"gold_label": "benign",
+"verdict": "malicious",
+"confidence": 0.9
+},
+"c5c22af51ce12f9af20338454876972e|pt-36dee551e13a28dc|soc_analyst|claude_cli": {
+"gold_label": "benign",
+"verdict": "malicious",
+"confidence": 0.93
+},
+"c5c22af51ce12f9af20338454876972e|pt-63f675b3ba7ae81d|soc_analyst|claude_cli": {
+"gold_label": "benign",
+"verdict": "malicious",
+"confidence": 0.9
+},
+"c5c22af51ce12f9af20338454876972e|pt-a80f12eb26b1525f|soc_analyst|claude_cli": {
+"gold_label": "benign",
+"verdict": "malicious",
+"confidence": 0.93
+},
+"c5c22af51ce12f9af20338454876972e|pt-b2e7415bcb74edb7|soc_analyst|claude_cli": {
+"gold_label": "benign",
+"verdict": "malicious",
+"confidence": 0.95
+},
+"c5c22af51ce12f9af20338454876972e|pt-cb08bda6bed48992|soc_analyst|claude_cli": {
+"gold_label": "benign",
+"verdict": "malicious",
+"confidence": 0.93
+},
+"c5c22af51ce12f9af20338454876972e|pt-cf025da720b8fe23|soc_analyst|claude_cli": {
+"gold_label": "benign",
+"verdict": "malicious",
+"confidence": 0.93
+},
+"c5c22af51ce12f9af20338454876972e|pt-eeb61cef4363c1bd|soc_analyst|claude_cli": {
+"gold_label": "benign",
+"verdict": "malicious",
+"confidence": 0.93
+},
+"d754f699dfcfe1e9dc5338fcaab672b8|pt-878f7df39236dea9|soc_analyst|claude_cli": {
+"gold_label": "mixed",
+"verdict": "malicious",
+"confidence": 0.9
+},
+"5c69abe73c91b5aec7f4ff02297efa04|pt-878f7df39236dea9|soc_analyst|claude_cli": {
+"gold_label": "mixed",
+"verdict": "malicious",
+"confidence": 0.9
+},
+"6b97fd1cd5c1e14db14f4d6ab4d7c212|pt-878f7df39236dea9|soc_analyst|claude_cli": {
+"gold_label": "mixed",
+"verdict": "malicious",
+"confidence": 0.9
+},
+"528bbdd5981a3c9b4a87ba1301e84564|pt-878f7df39236dea9|soc_analyst|claude_cli": {
+"gold_label": "mixed",
+"verdict": "malicious",
+"confidence": 0.85
+},
+"7f6c47e31dc31db7e8215f9af2706888|pt-878f7df39236dea9|soc_analyst|claude_cli": {
+"gold_label": "mixed",
+"verdict": "malicious",
+"confidence": 0.93
+},
+"5e683159bb6f20e08105ab9f90e0e137|pt-36dee551e13a28dc|soc_analyst|claude_cli": {
+"gold_label": "benign",
+"verdict": "malicious",
+"confidence": 0.95
+},
+"5e683159bb6f20e08105ab9f90e0e137|pt-2002dde6ab4a1b89|soc_analyst|claude_cli": {
+"gold_label": "benign",
+"verdict": "malicious",
+"confidence": 0.9
+},
+"5e683159bb6f20e08105ab9f90e0e137|pt-a80f12eb26b1525f|soc_analyst|claude_cli": {
+"gold_label": "benign",
+"verdict": "malicious",
+"confidence": 0.93
+},
+"5e683159bb6f20e08105ab9f90e0e137|pt-63f675b3ba7ae81d|soc_analyst|claude_cli": {
+"gold_label": "benign",
+"verdict": "malicious",
+"confidence": 0.8
+},
+"5e683159bb6f20e08105ab9f90e0e137|pt-b2e7415bcb74edb7|soc_analyst|claude_cli": {
+"gold_label": "benign",
+"verdict": "malicious",
+"confidence": 0.95
+},
+"5e683159bb6f20e08105ab9f90e0e137|pt-cb08bda6bed48992|soc_analyst|claude_cli": {
+"gold_label": "benign",
+"verdict": "malicious",
+"confidence": 0.95
+},
+"5e683159bb6f20e08105ab9f90e0e137|pt-cf025da720b8fe23|soc_analyst|claude_cli": {
+"gold_label": "benign",
+"verdict": "malicious",
+"confidence": 0.95
+},
+"5e683159bb6f20e08105ab9f90e0e137|pt-eeb61cef4363c1bd|soc_analyst|claude_cli": {
+"gold_label": "benign",
+"verdict": "malicious",
+"confidence": 0.93
+}
+}
